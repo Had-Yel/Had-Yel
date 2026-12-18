@@ -31,10 +31,13 @@ jobs:
           GH_USER: ${{ github.repository_owner }}
         run: python profile/gen_stats.py
 
+      - name: Gerar painel de atividade documentada
+        run: python profile/gen_atividade_projetos.py
+
       - name: Salvar no repositório
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/stats.svg profile/langs.svg profile/heatmap.svg profile/heatmap-3d.svg
+          git add profile/stats.svg profile/langs.svg profile/heatmap.svg profile/heatmap-3d.svg profile/atividade-projetos.svg
           git diff --cached --quiet || git commit -m "Atualiza estatísticas do perfil"
           git push

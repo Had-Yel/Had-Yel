@@ -41,3 +41,14 @@ git status --short
 ```
 
 Revise os SVGs e o README localmente e faça um commit dos arquivos alterados. Após o push, confira o [workflow de estatísticas](https://github.com/Had-Yel/Had-Yel/actions/workflows/stats.yml) e o [perfil público](https://github.com/Had-Yel). Se a atualização das métricas falhar, consulte o log da coleta. Um calendário incompleto interrompe a geração antes de substituir os gráficos existentes. O backup Git anterior à adoção do modelo é `Backup GitHub Profissional 9e2ea879.bundle`, armazenado ao lado do projeto.
+
+## Atividade documentada fora do GitHub
+
+O painel complementar da seção **Atividade** mostra dias de trabalho registrados e tempo documentado por mês. Ele usa somente os agregados em [profile/atividade-projetos.json](profile/atividade-projetos.json). As contribuições nativas continuam vindo do calendário público do GitHub.
+
+- Registre uma linha por mês confirmado. Em `mes`, use 1 a 12. Em `dias`, conte as datas únicas, mesmo quando houver mais de uma tarefa na mesma data.
+- Em `dias_com_duracao`, informe quantas datas têm uma duração verificável. Em `minutos`, some apenas as durações comprovadas. Use `null` se não houver duração verificável no mês.
+- Elimine duplicatas das notas repetidas, use o relatório consolidado quando ele cobre a mesma data e desconte pausas e sobreposições dos intervalos explicitamente registrados. Uma data pode representar atividade mesmo quando os horários estão incompletos.
+- O repositório contém somente mês, dias e minutos agregados. Mantenha os relatórios originais e os detalhes dos projetos fora do repositório.
+
+Para atualizar a imagem antes de um commit, execute `python profile/gen_atividade_projetos.py`. O mesmo comando roda no GitHub Actions. O símbolo — indica que as fontes consultadas não documentam aquele mês ou aquela medida.

@@ -1,0 +1,54 @@
+{
+  "ano": 2026,
+  "inicio": 2,
+  "meses": [
+    {
+      "mes": 5,
+      "dias": 13,
+      "dias_com_duracao": 5,
+      "minutos": 850
+    },
+    {
+      "mes": 6,
+      "dias": 21,
+      "dias_com_duracao": 3,
+      "minutos": 540
+    },
+    {
+      "mes": 7,
+      "dias": 22,
+      "dias_com_duracao": 22,
+      "minutos": 9934
+    },
+    {
+      "mes": 8,
+      "dias": 26,
+      "dias_com_duracao": 26,
+      "minutos": 6881
+    },
+    {
+      "mes": 9,
+      "dias": 18,
+      "dias_com_duracao": 18,
+      "minutos": 4207
+    },
+    {
+      "mes": 10,
+      "dias": 14,
+      "dias_com_duracao": 8,
+      "minutos": 959
+    },
+    {
+      "mes": 11,
+      "dias": 1,
+      "dias_com_duracao": 1,
+      "minutos": 117
+    },
+    {
+      "mes": 12,
+      "dias": 1,
+      "dias_com_duracao": 1,
+      "minutos": 53
+    }
+  ]
+}

@@ -80,6 +80,11 @@
   <img src="profile/heatmap-3d.svg" width="880" alt="Contribuições no último ano em 3D: a altura de cada dia mostra quantas contribuições houve" />
 </p>
 
+<p align="center">
+  <img src="profile/atividade-projetos.svg" width="880" alt="Atividade de projetos fora do GitHub em 2026. Dias com registro e tempo documentado por mês." />
+</p>
+<p align="center"><sub>Dias e horas contabilizados a partir de registros de trabalho. As horas somam apenas as durações verificáveis.</sub></p>
+
 ## <img src="profile/title-contact.svg" width="880" alt="07 / Contato" />
 
 <div align="center">

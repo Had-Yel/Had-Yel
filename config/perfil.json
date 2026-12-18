@@ -1,0 +1,166 @@
+{
+  "usuario": "Had-Yel",
+  "nome": "Hadyel de Souza Oliveira",
+  "cargo": "Arquiteto de Soluções de IA",
+  "especialidades": [
+    "Automação e integrações",
+    "IA aplicada",
+    "Desenvolvimento de software"
+  ],
+  "linkedin": "https://www.linkedin.com/in/hadyel-oliveira-6a3048232",
+  "sobre": "Desenvolvo soluções de IA e automação para operações B2B. Traduzo necessidades de negócio em fluxos, integrações e critérios de aceite, acompanho a implementação e investigo falhas depois da entrega.",
+  "atuacao": [
+    "Projeto agentes com LLMs, recuperação de conhecimento (RAG), chamadas de ferramentas e encaminhamento para atendimento humano.",
+    "Orquestro fluxos que conectam CRM, mensageria, agendas, pagamentos e bancos de dados por APIs REST e webhooks.",
+    "Participo da implementação, revisão técnica, testes e sustentação, com atenção à persistência de dados, duplicidade de eventos e continuidade dos processos."
+  ],
+  "experiencia": [
+    {
+      "titulo": "Arquiteto de Soluções de IA",
+      "periodo": "Fev. 2026 – atual",
+      "resumo": "Levantamento de requisitos B2B, desenho de fluxos e integrações, implementação colaborativa, validação e sustentação de soluções com IA."
+    },
+    {
+      "titulo": "Gestão de Operações e Sistemas",
+      "periodo": "Jul. 2024 – jun. 2025",
+      "resumo": "Implantação de CRM em Notion, organização de cadastros e acompanhamento comercial, melhoria de controles e suporte técnico-operacional."
+    },
+    {
+      "titulo": "Auxiliar Técnico",
+      "periodo": "Mar. 2023 – nov. 2024",
+      "resumo": "Diagnóstico e manutenção preventiva e corretiva de equipamentos eletromecânicos, com registro e acompanhamento de ordens de serviço."
+    }
+  ],
+  "formacao": [
+    {
+      "titulo": "Graduação em Defesa Cibernética",
+      "detalhe": "Estácio | Em andamento desde 2025"
+    },
+    {
+      "titulo": "Técnico em Eletrotécnica",
+      "detalhe": "Instituto Federal do Rio Grande do Sul | Concluído em 2022"
+    }
+  ],
+  "projetos": [
+    {
+      "id": "dobla-dev",
+      "nome": "DÔBLA.dev",
+      "chamada": "Operação e supervisão de agentes",
+      "acento": "violeta",
+      "tema": "rede",
+      "etapa": "Aplicação em evolução",
+      "resumo": "Ambiente web para organizar projetos, tarefas e agentes especializados. Reúne contexto, ferramentas, acompanhamento de execuções e pontos de revisão humana.",
+      "tecnologias": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Node.js",
+        "WebSocket"
+      ]
+    },
+    {
+      "id": "dobla-forge",
+      "nome": "DÔBLA Forge",
+      "chamada": "Método para projetos com agentes",
+      "acento": "ciano",
+      "tema": "camadas",
+      "etapa": "Framework documental",
+      "resumo": "Framework adaptativo para definir responsabilidades, contratos, permissões e critérios de aceite em projetos de software e automação. A V1 orienta o DÔBLA.dev. A V0 está disponível publicamente.",
+      "tecnologias": [
+        "Markdown",
+        "Especificações",
+        "Rastreabilidade"
+      ],
+      "link": "https://github.com/Had-Yel/dobla-forge-v0"
+    },
+    {
+      "id": "dobla-cloud",
+      "nome": "DÔBLA Cloud",
+      "chamada": "Laboratório de serviços remotos",
+      "acento": "lilas",
+      "tema": "infra",
+      "etapa": "Laboratório",
+      "resumo": "Ambiente de experimentação para hospedar serviços usados por agentes. Explora execução remota, publicação de APIs e integração com aplicações do ecossistema.",
+      "tecnologias": [
+        "Linux",
+        "Python",
+        "FastAPI",
+        "Docker",
+        "Nginx"
+      ]
+    }
+  ],
+  "casos": [
+    {
+      "titulo": "Assistente de IA para suporte",
+      "problema": "Consultar uma base de conhecimento durante o atendimento e preservar o contexto no encaminhamento a uma pessoa.",
+      "solucao": "Agente com LLM e RAG, ligado à mensageria, com registro das interações em PostgreSQL e transferência de contexto ao atendimento humano.",
+      "participacao": "Levantamento de requisitos, desenho do comportamento do agente, integração e acompanhamento de testes.",
+      "evidencia": "Implementação e validações documentadas."
+    },
+    {
+      "titulo": "Qualificação e agendamento integrados ao CRM",
+      "problema": "Coletar dados do contato, consultar disponibilidade e manter CRM e agenda sincronizados.",
+      "solucao": "Agente aciona formulários, agenda e CRM via APIs REST e webhooks. Uma base relacional mantém os registros usados pelo fluxo.",
+      "participacao": "Planejamento, decisões técnicas, integração e revisão dos fluxos com testes.",
+      "evidencia": "Publicação do fluxo principal e de integrações documentada."
+    },
+    {
+      "titulo": "Consolidação de eventos de vendas",
+      "problema": "Reunir eventos de fontes diferentes em uma base consultável pela operação.",
+      "solucao": "Funções de integração recebem eventos, padronizam dados em PostgreSQL e sincronizam registros com o CRM.",
+      "participacao": "Desenho da integração e do tratamento de eventos, validação de dados e apoio à sustentação.",
+      "evidencia": "Entrega do núcleo de consolidação documentada."
+    }
+  ],
+  "tecnologias": [
+    {
+      "grupo": "Automação e integrações",
+      "itens": [
+        "n8n",
+        "APIs REST",
+        "Webhooks",
+        "JSON",
+        "OAuth",
+        "CRM"
+      ]
+    },
+    {
+      "grupo": "IA aplicada",
+      "itens": [
+        "Agentes com LLMs",
+        "RAG",
+        "Chamadas de ferramentas",
+        "Revisão humana"
+      ]
+    },
+    {
+      "grupo": "Software e dados",
+      "itens": [
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "Node.js",
+        "Deno",
+        "SQL",
+        "PostgreSQL",
+        "Supabase",
+        "Git"
+      ]
+    },
+    {
+      "grupo": "Web e infraestrutura",
+      "itens": [
+        "React",
+        "Next.js",
+        "FastAPI",
+        "Docker",
+        "Linux",
+        "Nginx"
+      ]
+    }
+  ],
+  "idiomas": [
+    "Inglês intermediário"
+  ]
+}

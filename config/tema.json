@@ -1,0 +1,17 @@
+{
+  "fundo": "#0b0c15",
+  "painel": "#121321",
+  "borda": "#34304b",
+  "texto": "#f0edf9",
+  "suave": "#adaac5",
+  "violeta": "#a88bff",
+  "ciano": "#40d6e9",
+  "lilas": "#d59bff",
+  "calor": [
+    "#202034",
+    "#443878",
+    "#6f52bd",
+    "#a984fc",
+    "#55dbe8"
+  ]
+}

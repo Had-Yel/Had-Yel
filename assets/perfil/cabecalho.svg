@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="pt-BR" width="880" height="240" viewBox="0 0 880 240" role="img" aria-labelledby="title">
+<title id="title">Hadyel de Souza Oliveira | Arquiteto de Soluções de IA</title>
+
+<defs>
+  <linearGradient id="bg"><stop stop-color="#0b0c15"/><stop offset="1" stop-color="#121321"/></linearGradient>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#a88bff" opacity=".18"/>
+  </pattern>
+</defs>
+<style>
+  .pulse { animation: pulse 4s ease-in-out 3; }
+  .signal { stroke-dasharray: 8 210; animation: signal 4s ease-out 3; }
+  @keyframes pulse { 0%, 100% { opacity: .45 } 46% { opacity: .95 } }
+  @keyframes signal { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -218 } }
+  @media (prefers-reduced-motion: reduce) { .pulse, .signal { animation: none } }
+</style>
+<rect x=".5" y=".5" width="879" height="239" rx="18" fill="url(#bg)" stroke="#34304b"/>
+<rect x="623" y="14" width="240" height="173" rx="18" fill="url(#dots)"/>
+<path d="M32 212H848M32 28h62" stroke="#a88bff" stroke-opacity=".4"/>
+<path class="signal" d="M32 212H848" stroke="#40d6e9" stroke-width="2"/>
+<g class="pulse" color="#a88bff" stroke="currentColor" fill="none" opacity=".68" stroke-width="1.5">
+  <path d="M646 61 726 25l85 36v89l-85 44-80-44Z"/><path d="M646 61l80 41 85-41M726 102v92M687 82V43m80 39V43M687 82l39-18 41 18v47l-41 21-39-21Zm0 47-41 21m121-21 44 21"/><circle cx="726" cy="102" r="4" fill="currentColor"/>
+</g>
+<path d="M704 101l22 11 22-11m-22 11v22M739 148l29-15" fill="none" stroke="#40d6e9" opacity=".75" stroke-width="2"/>
+<text x="32" y="65" fill="#40d6e9" font-family="Consolas, Menlo, monospace" font-size="18" font-weight="600" text-anchor="start">@Had-Yel</text>
+<text x="32" y="119" fill="#f0edf9" font-family="Segoe UI, Arial, sans-serif" font-size="47" font-weight="700" text-anchor="start">Hadyel de Souza Oliveira</text>
+<text x="34" y="157" fill="#a88bff" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="650" text-anchor="start">Arquiteto de Soluções de IA</text>
+<text x="34" y="189" fill="#adaac5" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Automação e integrações  /  IA aplicada  /  Desenvolvimento de software</text>
+
+</svg>

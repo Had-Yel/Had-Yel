@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="pt-BR" width="880" height="107" viewBox="0 0 880 107" role="img" aria-labelledby="title">
+<title id="title">Distribuição de linguagens</title>
+<rect x=".5" y=".5" width="879" height="106" rx="16" fill="#121321" stroke="#34304b"/><text x="26" y="35" fill="#f0edf9" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start">Linguagens nos repositórios públicos</text><text x="26" y="62" fill="#adaac5" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Distribuição por bytes de código segundo o GitHub.</text><text x="26" y="87" fill="#adaac5" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Sem linguagens registradas para os repositórios incluídos.</text>
+</svg>

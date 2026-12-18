@@ -108,7 +108,7 @@ def profile_markdown(profile):
     lines = [
         "<!-- Gerado por scripts/gerar_perfil.py a partir de config/perfil.json. -->",
         "",
-        row(picture(f"{ASSETS}/cabecalho.svg", f"{ASSETS}/cabecalho-mobile.svg", banner_alt)),
+        row(picture(f"{ASSETS}/cabecalho-animado.svg", f"{ASSETS}/cabecalho-animado-mobile.svg", banner_alt)),
         "",
         navigation(profile, ("linkedin", "curriculo", "projetos")),
         "",
@@ -198,8 +198,8 @@ def build(profile):
     files = {
         "README.md": profile_markdown(profile),
         DOBLA: ecosystem_page(profile),
-        f"{ASSETS}/cabecalho.svg": hero(profile),
-        f"{ASSETS}/cabecalho-mobile.svg": hero(profile, compact=True),
+        f"{ASSETS}/cabecalho-animado.svg": hero(profile),
+        f"{ASSETS}/cabecalho-animado-mobile.svg": hero(profile, compact=True),
         f"{ASSETS}/atuacao.svg": overview(False),
         f"{ASSETS}/atuacao-mobile.svg": overview(True),
         f"{ASSETS}/rodape.svg": footer(profile),

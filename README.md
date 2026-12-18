@@ -1,7 +1,7 @@
 <!-- Gerado por scripts/gerar_perfil.py a partir de config/perfil.json. -->
 
 <p align="center">
-<picture><source media="(max-width: 600px)" srcset="assets/perfil/cabecalho-mobile.svg" /><img src="assets/perfil/cabecalho.svg" width="880" alt="Hadyel Oliveira, Arquiteto de Soluções de IA" /></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/perfil/cabecalho-animado-mobile.svg" /><img src="assets/perfil/cabecalho-animado.svg" width="880" alt="Hadyel Oliveira, Arquiteto de Soluções de IA" /></picture>
 </p>
 
 <p align="center">

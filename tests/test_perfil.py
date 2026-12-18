@@ -50,7 +50,7 @@ class ProfileTests(unittest.TestCase):
 
     def test_variantes_moveis_e_svg_valido(self):
         files = build(config("perfil"))
-        self.assertIn("assets/perfil/cabecalho-mobile.svg", files)
+        self.assertIn("assets/perfil/cabecalho-animado-mobile.svg", files)
         self.assertIn("assets/perfil/dobla-dev-mobile.svg", files)
         self.assertIn("assets/github/resumo-mobile.svg", files["README.md"])
         for name, content in files.items():

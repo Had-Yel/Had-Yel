@@ -9,7 +9,7 @@ A base visual e estrutural é o repositório de Pedro Dutra, no commit `8dd9dad2
 | [README.md](README.md) | Estrutura da página GitHub, ordem dos cards, links e ícones |
 | [profile/gen_assets.py](profile/gen_assets.py) | Dados e gerador dos SVGs de cabeçalho, títulos, apresentação, conquistas, projetos e rodapé |
 | [profile/theme.py](profile/theme.py) | Paleta e funções de SVG originais |
-| [profile/gen_stats.py](profile/gen_stats.py) | Geração dos quatro cards dinâmicos com os desenhos originais |
+| [profile/gen_stats.py](profile/gen_stats.py) | Geração dos quatro cards dinâmicos, incluindo os calendários 2D e 3D com a legenda de origem |
 | [profile/github_public.py](profile/github_public.py) | Leitura do calendário público e dos dados públicos de repositórios |
 | [docs/experiencia-e-projetos.md](docs/experiencia-e-projetos.md) e [docs/ecossistema-dobla.md](docs/ecossistema-dobla.md) | Trajetória, casos anonimizados e visão geral do DÔBLA |
 | [docs/curriculo-hadyel-oliveira.pdf](docs/curriculo-hadyel-oliveira.pdf) | Currículo aprovado, servido no perfil com caminho público estável |
@@ -42,13 +42,13 @@ git status --short
 
 Revise os SVGs e o README localmente e faça um commit dos arquivos alterados. Após o push, confira o [workflow de estatísticas](https://github.com/Had-Yel/Had-Yel/actions/workflows/stats.yml) e o [perfil público](https://github.com/Had-Yel). Se a atualização das métricas falhar, consulte o log da coleta. Um calendário incompleto interrompe a geração antes de substituir os gráficos existentes. O backup Git anterior à adoção do modelo é `Backup GitHub Profissional 9e2ea879.bundle`, armazenado ao lado do projeto.
 
-## Atividade documentada fora do GitHub
+## Contribuições no último ano
 
-O painel complementar da seção **Atividade** mostra dias de trabalho registrados e tempo documentado por mês. Ele usa somente os agregados em [profile/atividade-projetos.json](profile/atividade-projetos.json). As contribuições nativas continuam vindo do calendário público do GitHub.
+Os calendários 2D e 3D usam roxo para as contribuições do GitHub e ciano para os dias de trabalho documentados fora dele. Os dias com as duas origens aparecem em duas cores. A intensidade do roxo e a altura no 3D seguem as contagens do calendário público do GitHub. A legenda do 2D soma os dias visíveis e as horas verificáveis dos meses cujas datas documentadas estão todas na janela.
 
-- Registre uma linha por mês confirmado. Em `mes`, use 1 a 12. Em `dias`, conte as datas únicas, mesmo quando houver mais de uma tarefa na mesma data.
+- Registre uma linha por mês confirmado. Em `mes`, use 1 a 12. Em `dias`, liste as datas únicas como números do mês, mesmo quando houver mais de uma tarefa na mesma data. Edite [profile/atividade-projetos.json](profile/atividade-projetos.json).
 - Em `dias_com_duracao`, informe quantas datas têm uma duração verificável. Em `minutos`, some apenas as durações comprovadas. Use `null` se não houver duração verificável no mês.
 - Elimine duplicatas das notas repetidas, use o relatório consolidado quando ele cobre a mesma data e desconte pausas e sobreposições dos intervalos explicitamente registrados. Uma data pode representar atividade mesmo quando os horários estão incompletos.
-- O repositório contém somente mês, dias e minutos agregados. Mantenha os relatórios originais e os detalhes dos projetos fora do repositório.
+- Os dados publicados incluem as datas de atividade e os totais mensais de duração. Mantenha os horários, os relatórios originais e os detalhes dos projetos fora do repositório.
 
-Para atualizar a imagem antes de um commit, execute `python profile/gen_atividade_projetos.py`. O mesmo comando roda no GitHub Actions. O símbolo — indica que as fontes consultadas não documentam aquele mês ou aquela medida.
+Para regenerar os dois calendários antes de um commit, execute `python profile/gen_stats.py`. O mesmo comando roda no GitHub Actions.

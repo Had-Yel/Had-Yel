@@ -3,6 +3,7 @@ import json
 import os
 import sys
 import urllib.request
+from calendar import monthrange
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -14,6 +15,7 @@ from theme import BORDER, CYAN, GREEN, MONO, MUTED, PANEL, SANS, TEXT, VIOLET, s
 
 OUT = Path(__file__).parent
 USER = os.environ.get("GH_USER", "Had-Yel")
+HEAT_LEVELS = ["#1b1f2e", "#3b2a6b", "#5b3fb0", "#8b6cf0", "#c4b5fd"]
 
 # Linguagens que só fazem barulho no gráfico
 IGNORED_LANGS = {"Jupyter Notebook", "TeX", "Monkey C", "M4", "HTML", "CSS", "SCSS", "Dockerfile", "Shell", "Makefile",
@@ -160,12 +162,65 @@ def langs_card(d, limit=7):
     return svg(W, H, "\n".join(out), "Linguagens: " + ", ".join(f"{l[0]} {l[2]:.1f}%" for l in langs))
 
 
-def heatmap(d):
+def documented_activity(calendar):
+    """Cruza os dias documentados com as datas do calendário público."""
+    data = json.loads((OUT / "atividade-projetos.json").read_text(encoding="utf-8"))
+    visible = {day for week in calendar[-53:] for day, _ in week}
+    year = data["ano"]
+    recorded = set()
+    minutes = 0
+    seen_months = set()
+    for row in data["meses"]:
+        month, days, measured, duration = (row[k] for k in ("mes", "dias", "dias_com_duracao", "minutos"))
+        if type(month) is not int or not 1 <= month <= 12 or month in seen_months:
+            raise ValueError("Mês inválido ou duplicado")
+        seen_months.add(month)
+        if any(type(day) is not int or not 1 <= day <= monthrange(year, month)[1] for day in days):
+            raise ValueError("Data de atividade inválida")
+        dates = {date(year, month, day).isoformat() for day in days}
+        if len(dates) != len(days) or type(measured) is not int or not 0 <= measured <= len(dates):
+            raise ValueError("Cobertura de dias inválida")
+        if duration is None:
+            if measured:
+                raise ValueError("Dias com duração exigem minutos documentados")
+        elif type(duration) is not int or measured == 0 or not measured <= duration <= measured * 1440:
+            raise ValueError("Duração inválida")
+        recorded.update(dates & visible)
+        # O total é mensal. Só some quando todas as datas do mês estiverem visíveis.
+        if duration and dates <= visible:
+            minutes += duration
+    return recorded, minutes
+
+
+def activity_legend(x, y, recorded=None, minutes=0):
+    external = "Fora do GitHub"
+    if recorded is not None:
+        external += f" · {len(recorded)} dias"
+        if minutes:
+            hours, remainder = divmod(minutes, 60)
+            duration = f"{hours}h{remainder:02d}" if remainder else f"{hours}h"
+            external += f" · {duration} documentadas"
+    out = []
+    for offset, label, color in [(0, "Dentro do GitHub", HEAT_LEVELS[3]), (130, external, CYAN)]:
+        swatch_x = x + offset
+        out.append(f'<rect x="{swatch_x}" y="{y-10}" width="11" height="11" rx="3" fill="{color}"/>'
+                   + text(swatch_x + 17, y, label, 11, MUTED, MONO))
+    return "".join(out)
+
+
+def activity_title(day, count, external):
+    label = f"{count} " + ("contribuição" if count == 1 else "contribuições") + " no GitHub"
+    if external:
+        label += " · atividade fora do GitHub"
+    return f"<title>{dia_br(day)}: {label}</title>"
+
+
+def heatmap(d, recorded, minutes):
     W, H = 880, 200
     cal = d["calendar"][-53:]
     cell, gap = 12, 3
     x0, y0 = 52, 66
-    levels = ["#1b1f2e", "#3b2a6b", "#5b3fb0", "#8b6cf0", "#c4b5fd"]
+    levels = HEAT_LEVELS
     mx = max([c for w in cal for _, c in w] + [1])
 
     def lvl(c):
@@ -190,17 +245,24 @@ def heatmap(d):
         cells = []
         for day, cnt in week:
             wd = (date.fromisoformat(day).weekday() + 1) % 7  # domingo = 0
-            cells.append(f'<rect x="{x}" y="{y0 + wd*(cell+gap)}" width="{cell}" height="{cell}" rx="3" '
-                         f'fill="{levels[lvl(cnt)]}"><title>{day}: {cnt}</title></rect>')
+            y = y0 + wd * (cell + gap)
+            external = day in recorded
+            color = CYAN if external and not cnt else levels[lvl(cnt)]
+            shape = f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{color}"/>'
+            if external and cnt:
+                shape += f'<rect x="{x+7}" y="{y+1}" width="4" height="10" rx="1.5" fill="{CYAN}"/>'
+            cells.append(f'<g>{activity_title(day, cnt, external)}{shape}</g>')
         out.append(f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".3s" begin="{dl:.3f}s" fill="freeze"/>{"".join(cells)}</g>')
     for i, lab in [(1, "seg"), (3, "qua"), (5, "sex")]:
         out.append(text(x0 - 10, y0 + i * (cell + gap) + 10, lab, 10.5, MUTED, MONO, 400, "end"))
+    out.append(activity_legend(24, H - 14, recorded, minutes))
     lx = W - 24 - 5 * 15 - 40
     out.append(text(lx - 8, H - 14, "menos", 10.5, MUTED, MONO, 400, "end"))
     for i, c in enumerate(levels):
         out.append(f'<rect x="{lx + i*15}" y="{H-24}" width="11" height="11" rx="3" fill="{c}"/>')
     out.append(text(lx + 5 * 15 + 4, H - 14, "mais", 10.5, MUTED, MONO))
-    return svg(W, H, "\n".join(out), f"{d['last_year']} contribuições no último ano")
+    return svg(W, H, "\n".join(out),
+               f"{d['last_year']} contribuições no GitHub e {len(recorded)} dias de atividade fora do GitHub no último ano")
 
 
 def dia_br(iso):
@@ -214,7 +276,7 @@ def _shade(hex_color, f):
     return "#%02x%02x%02x" % tuple(max(0, min(255, int(c * f))) for c in (r, g, b))
 
 
-def heatmap_3d(d):
+def heatmap_3d(d, recorded):
     """Mesmo calendário do heatmap, com um terceiro eixo: a altura de cada dia
     é proporcional à raiz das contribuições (a raiz evita que um dia atípico
     achate todo o resto)."""
@@ -236,7 +298,7 @@ def heatmap_3d(d):
     def pts(*ps):
         return " ".join(f"{x:.1f},{y:.1f}" for x, y in ps)
 
-    levels = ["#1b1f2e", "#3b2a6b", "#5b3fb0", "#8b6cf0", "#c4b5fd"]
+    levels = HEAT_LEVELS
 
     def lvl(c):
         if c == 0:
@@ -250,6 +312,10 @@ def heatmap_3d(d):
         front = pts(P(a, b + S, 0), P(a + S, b + S, 0), P(a + S, b + S, h), P(a, b + S, h))
         side = pts(P(a + S, b, 0), P(a + S, b + S, 0), P(a + S, b + S, h), P(a + S, b, h))
         return top, front, side
+
+    def stripe(a, b, z):
+        return pts(P(a + .55*S, b, z), P(a + S, b, z),
+                   P(a + S, b + S, z), P(a + .55*S, b + S, z))
 
     out = [f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>',
            text(24, 38, "CONTRIBUIÇÕES NO ÚLTIMO ANO · 3D", 11.5, VIOLET, MONO, 700, "start", 'letter-spacing="2"'),
@@ -270,22 +336,27 @@ def heatmap_3d(d):
     cells.sort()
 
     for _, wi, wd, day, cnt in cells:
-        c = levels[lvl(cnt)]
+        external = day in recorded
+        c = CYAN if external and not cnt else levels[lvl(cnt)]
         h = 2.0 if cnt == 0 else 4 + ZMAX * (cnt / mx) ** 0.5
         top, front, side = faces(wi, wd, h)
         polys = [(top, c), (front, _shade(c, .62)), (side, _shade(c, .42))]
         if cnt == 0:
             out.append("<g>" + "".join(f'<polygon points="{p}" fill="{f}"/>' for p, f in polys)
-                       + f"<title>{dia_br(day)}: nenhuma contribuição</title></g>")
+                       + activity_title(day, cnt, external) + "</g>")
             continue
         flat = faces(wi, wd, 2.0)
+        if external:
+            # A faixa ciano acompanha a face superior durante a animação.
+            polys.append((stripe(wi, wd, h), CYAN))
+            flat += (stripe(wi, wd, 2.0),)
         dl = 0.25 + wi * 0.03
         anim = []
         for (p, f), p0 in zip(polys, flat):
             anim.append(f'<polygon points="{p}" fill="{f}"><animate attributeName="points" from="{p0}" to="{p}" '
                         f'dur=".6s" begin="{dl:.2f}s" fill="freeze" calcMode="spline" keySplines=".2 .8 .3 1" keyTimes="0;1"/></polygon>')
         out.append(f'<g opacity="0"><set attributeName="opacity" to="1" begin="{dl:.2f}s" fill="freeze"/>'
-                   f'{"".join(anim)}<title>{dia_br(day)}: {cnt} contribuiç{"ão" if cnt == 1 else "ões"}</title></g>')
+                   + activity_title(day, cnt, external) + "".join(anim) + "</g>")
 
     # meses na borda da frente e dias da semana na lateral
     meses = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
@@ -314,22 +385,25 @@ def heatmap_3d(d):
                    + text(x, 86, num, 20, TEXT, SANS, 800)
                    + text(x, 103, lab, 10.5, MUTED, MONO))
 
-    # legenda: altura e cor
+    # legenda: origem da atividade e escala de contribuições
+    out.append(activity_legend(W - 256, 61))
     lx = W - 24 - 5 * 15 - 30
     out.append(text(lx - 8, 86, "menos", 10.5, MUTED, MONO, 400, "end"))
     for i, c in enumerate(levels):
         hh = 3 + i * 3
         out.append(f'<rect x="{lx + i*15}" y="{87-hh}" width="11" height="{hh}" rx="1.5" fill="{c}"/>')
     out.append(text(lx + 5 * 15 + 4, 86, "mais", 10.5, MUTED, MONO))
-    out.append(text(W - 24, 103, "altura = contribuições do dia", 10.5, MUTED, MONO, 400, "end"))
-    return svg(W, H, "\n".join(out), f"{d['last_year']} contribuições no último ano, em 3D")
+    out.append(text(W - 24, 103, "altura = contribuições no GitHub", 10.5, MUTED, MONO, 400, "end"))
+    return svg(W, H, "\n".join(out),
+               f"{d['last_year']} contribuições no GitHub e {len(recorded)} dias de atividade fora do GitHub no último ano, em 3D")
 
 
 def render(d):
+    recorded, minutes = documented_activity(d["calendar"])
     (OUT / "stats.svg").write_text(stats_card(d), encoding="utf-8")
     (OUT / "langs.svg").write_text(langs_card(d), encoding="utf-8")
-    (OUT / "heatmap.svg").write_text(heatmap(d), encoding="utf-8")
-    (OUT / "heatmap-3d.svg").write_text(heatmap_3d(d), encoding="utf-8")
+    (OUT / "heatmap.svg").write_text(heatmap(d, recorded, minutes), encoding="utf-8")
+    (OUT / "heatmap-3d.svg").write_text(heatmap_3d(d, recorded), encoding="utf-8")
 
 
 if __name__ == "__main__":

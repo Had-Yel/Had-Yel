@@ -74,16 +74,11 @@
   <img src="profile/langs.svg" width="880" alt="Linguagens mais usadas" />
 </p>
 <p align="center">
-  <img src="profile/heatmap.svg" width="880" alt="Contribuições no último ano" />
+  <img src="profile/heatmap.svg" width="880" alt="Contribuições no último ano. Roxo para o GitHub e ciano para os dias de atividade registrados fora dele." />
 </p>
 <p align="center">
-  <img src="profile/heatmap-3d.svg" width="880" alt="Contribuições no último ano em 3D: a altura de cada dia mostra quantas contribuições houve" />
+  <img src="profile/heatmap-3d.svg" width="880" alt="Contribuições no último ano em 3D. A altura mostra as contribuições no GitHub e o ciano identifica a atividade registrada fora dele." />
 </p>
-
-<p align="center">
-  <img src="profile/atividade-projetos.svg" width="880" alt="Atividade de projetos fora do GitHub em 2026. Dias com registro e tempo documentado por mês." />
-</p>
-<p align="center"><sub>Dias e horas contabilizados a partir de registros de trabalho. As horas somam apenas as durações verificáveis.</sub></p>
 
 ## <img src="profile/title-contact.svg" width="880" alt="07 / Contato" />
 

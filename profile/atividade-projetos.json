@@ -1,54 +1,13 @@
 {
   "ano": 2026,
-  "inicio": 2,
   "meses": [
-    {
-      "mes": 5,
-      "dias": 13,
-      "dias_com_duracao": 5,
-      "minutos": 850
-    },
-    {
-      "mes": 6,
-      "dias": 21,
-      "dias_com_duracao": 3,
-      "minutos": 540
-    },
-    {
-      "mes": 7,
-      "dias": 22,
-      "dias_com_duracao": 22,
-      "minutos": 9934
-    },
-    {
-      "mes": 8,
-      "dias": 26,
-      "dias_com_duracao": 26,
-      "minutos": 6881
-    },
-    {
-      "mes": 9,
-      "dias": 18,
-      "dias_com_duracao": 18,
-      "minutos": 4207
-    },
-    {
-      "mes": 10,
-      "dias": 14,
-      "dias_com_duracao": 8,
-      "minutos": 959
-    },
-    {
-      "mes": 11,
-      "dias": 1,
-      "dias_com_duracao": 1,
-      "minutos": 117
-    },
-    {
-      "mes": 12,
-      "dias": 1,
-      "dias_com_duracao": 1,
-      "minutos": 53
-    }
+    {"mes": 5, "dias": [15, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29], "dias_com_duracao": 5, "minutos": 850},
+    {"mes": 6, "dias": [1, 2, 3, 5, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26, 29, 30], "dias_com_duracao": 3, "minutos": 540},
+    {"mes": 7, "dias": [1, 2, 3, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 20, 21, 22, 23, 24, 27, 28, 29, 31], "dias_com_duracao": 22, "minutos": 9934},
+    {"mes": 8, "dias": [3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 27, 28, 29, 30], "dias_com_duracao": 26, "minutos": 6881},
+    {"mes": 9, "dias": [2, 3, 4, 5, 8, 10, 11, 14, 15, 16, 17, 18, 21, 22, 23, 24, 29, 30], "dias_com_duracao": 18, "minutos": 4207},
+    {"mes": 10, "dias": [1, 2, 4, 5, 6, 7, 8, 12, 13, 15, 19, 20, 26, 27], "dias_com_duracao": 8, "minutos": 959},
+    {"mes": 11, "dias": [5], "dias_com_duracao": 1, "minutos": 117},
+    {"mes": 12, "dias": [4], "dias_com_duracao": 1, "minutos": 53}
   ]
 }

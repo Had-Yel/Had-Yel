@@ -137,13 +137,18 @@ Estudos de caso anonimizados sobre soluções B2B, da definição do problema à
 ## <img src="assets/perfil/secao-tecnologias.svg" width="480" alt="Tecnologias" />
 
 <p align="center">
-<img src="assets/perfil/stack-software.svg" width="404" alt="Software · Python, TypeScript, React, FastAPI, JavaScript, Node.js, Deno, Next.js, HTML/CSS, Git, Testes e depuração" />
-<img src="assets/perfil/stack-automacao.svg" width="404" alt="IA e automação · n8n, MCP, LLMs, RAG, Agentes conversacionais, Engenharia de prompts, Chamadas de ferramentas, Google Apps Script, DataCrazy" />
+<img src="assets/perfil/stack-software.svg" width="404" alt="Desenvolvimento de software · Python (Profissional), JavaScript (Profissional), TypeScript (Profissional), C (Estudo), Node.js (Profissional), Deno (Profissional), HTML (Prática), CSS (Prática), React (Profissional), Next.js (Prática), FastAPI (Prática)" />
+<img src="assets/perfil/stack-ia.svg" width="404" alt="Inteligência artificial · LLMs (Profissional), Agentes de IA (Profissional), RAG (Profissional), MCP (Experimentação), Prompt Engineering (Prática), Harness Engineering (DÔBLA Forge), Loop Engineering (DÔBLA Forge), Arquitetura multiagentes (DÔBLA Forge), Human-in-the-loop (Profissional)" />
 </p>
 
 <p align="center">
-<img src="assets/perfil/stack-dados.svg" width="404" alt="Dados e integrações · PostgreSQL, Supabase, JSON, Webhooks, SQL, APIs REST, HTTP, Edge Functions, OAuth, Google APIs" />
-<img src="assets/perfil/stack-seguranca.svg" width="404" alt="Infraestrutura e segurança · Linux, Docker, Nginx, Acesso, Oracle Cloud (prática), Redes e TCP/IP, Autenticação, OWASP Top 10, LGPD" />
+<img src="assets/perfil/stack-integracoes.svg" width="404" alt="Automação e integração de sistemas · n8n (Profissional), DataCrazy (Profissional), ManyChat (Profissional), APIs REST (Profissional), Webhooks (Profissional), JSON (Profissional), OAuth (Profissional), WebSocket (Prática), Google APIs (Profissional), Google Apps Script (Profissional)" />
+<img src="assets/perfil/stack-infraestrutura.svg" width="404" alt="Infraestrutura · Linux (Prática), Docker (Prática), Nginx (Prática), Oracle Cloud (Prática), Git (Profissional), GitHub (Profissional), GitHub Actions (Portfólio)" />
+</p>
+
+<p align="center">
+<img src="assets/perfil/stack-dados.svg" width="404" alt="Bancos de dados · SQL (Profissional), PostgreSQL (Profissional), Supabase (Profissional), Edge Functions (Profissional)" />
+<img src="assets/perfil/stack-seguranca.svg" width="404" alt="Segurança da informação · OWASP (Estudo), Segurança de aplicações (Prática), Redes de computadores (Acadêmico), Nmap (Laboratório), Burp Suite (Laboratório), Análise de vulnerabilidades (Estudo)" />
 </p>
 
 **Prática de trabalho**

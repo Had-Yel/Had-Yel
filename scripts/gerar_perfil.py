@@ -11,12 +11,12 @@ PDF = "docs/curriculo-hadyel-oliveira.pdf"
 DOBLA = "docs/ecossistema-dobla.md"
 SECTIONS = [
     ("sobre-mim", "Sobre mim", "violeta"),
-    ("experiencia", "Experiência e formação", "ciano"),
-    ("projetos-autorais", "Ecossistema DÔBLA", "lilas"),
+    ("experiencia", "Experiência e formação", "dourado"),
+    ("projetos-autorais", "Ecossistema DÔBLA", "laranja"),
     ("casos-profissionais", "Projetos profissionais", "menta"),
     ("tecnologias", "Tecnologias", "violeta"),
     ("atividade-no-github", "Atividade no GitHub", "ciano"),
-    ("contato", "Contato e currículo", "lilas"),
+    ("contato", "Contato e currículo", "rosa"),
 ]
 BUTTONS = {
     "linkedin": ("LinkedIn", "linkedin", 129, False),
@@ -104,7 +104,7 @@ def project_link(project, width):
 
 def profile_markdown(profile):
     slug = profile["usuario"]
-    banner_alt = f'{profile["nome"]}, {profile["cargo"]}'
+    banner_alt = f'{profile["nomePainel"]}, {profile["cargo"]}'
     lines = [
         "<!-- Gerado por scripts/gerar_perfil.py a partir de config/perfil.json. -->",
         "",
@@ -141,7 +141,9 @@ def profile_markdown(profile):
     for start in range(0, len(groups), 2):
         items = []
         for group in groups[start:start+2]:
-            alt = group["grupo"] + " · " + ", ".join([*(label for _, label in group["icones"]), *group["itens"]])
+            alt = group["grupo"] + " · " + ", ".join(
+                f"{label} ({context})" for _, label, _, context in group["icones"]
+            )
             items.append(image(f'{ASSETS}/stack-{group["id"]}.svg', alt, 404))
         lines += [row(*items), ""]
     lines += [
@@ -210,8 +212,12 @@ def build(profile):
         files[f'{ASSETS}/{project["id"]}.svg'] = project_card(project, wide=index == 0)
         if index == 0:
             files[f'{ASSETS}/{project["id"]}-mobile.svg'] = project_card(project)
-    for group in profile["tecnologias"]:
-        files[f'{ASSETS}/stack-{group["id"]}.svg'] = skill_card(group)
+    groups = profile["tecnologias"]
+    for start in range(0, len(groups), 2):
+        pair = groups[start:start+2]
+        rows = max((len(group["icones"])+1)//2 for group in pair)
+        for group in pair:
+            files[f'{ASSETS}/stack-{group["id"]}.svg'] = skill_card(group, rows)
     return files
 
 

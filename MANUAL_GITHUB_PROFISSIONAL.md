@@ -8,7 +8,7 @@ O perfil público [Had-Yel](https://github.com/Had-Yel) mostra o README da branc
 | --- | --- |
 | [config/perfil.json](config/perfil.json) | Trajetória, cursos, projetos, casos, tecnologias, contatos e disponibilidade |
 | [config/tema.json](config/tema.json) | Paleta, superfícies, contraste e escala de cores do calendário |
-| [config/icones.json](config/icones.json) | Traçados dos ícones de tecnologias empacotados localmente |
+| [config/icones.json](config/icones.json) e [config/icones-devicon.json](config/icones-devicon.json) | Vetores Simple Icons e Devicon, empacotados localmente |
 | [scripts/gerar_perfil.py](scripts/gerar_perfil.py) | Navegação, conteúdo, links e geração do README e da página do DÔBLA |
 | [scripts/componentes.py](scripts/componentes.py) | Banner, seções, botões, cartões, ícones e rodapé |
 | [scripts/visual.py](scripts/visual.py) | Funções compartilhadas para SVG e arquivos |
@@ -18,14 +18,14 @@ O perfil público [Had-Yel](https://github.com/Had-Yel) mostra o README da branc
 | [docs/](docs/) | Página pública de visão geral do DÔBLA e currículo em PDF |
 | [.github/workflows/atualizar-perfil.yml](.github/workflows/atualizar-perfil.yml) | Validação e atualização automática das métricas |
 
-O gerador editorial e o de métricas usam Python 3.12+ e a biblioteca padrão. Os pictogramas da navegação e dos projetos foram desenhados para o perfil. Os 12 símbolos de tecnologia em `config/icones.json` foram extraídos do pacote Simple Icons 16.41.0 (CC0 1.0). Os símbolos de marcas identificam suas tecnologias. [Simple Icons v16.41.0](https://github.com/simple-icons/simple-icons/tree/16.41.0)
+O gerador editorial e o de métricas usam Python 3.12+ e a biblioteca padrão. Os vetores multicoloridos vêm de Devicon v2.18.0 ([licença MIT](docs/LICENCA_DEVICON.txt)) e os vetores de uma cor vêm de [Simple Icons 16.41.0](https://github.com/simple-icons/simple-icons/tree/16.41.0) (CC0 1.0). Os pictogramas de conceitos são originais e recebem rótulos textuais. Todos os arquivos são versionados localmente. As marcas identificam as respectivas tecnologias.
 
 ## Composição e compatibilidade
 
 A referência de Pedro Dutra combina um banner animado com elementos de terminal, botões de serviço externo, títulos numerados, cartões em pares e calendários dinâmicos. A reformulação usa essa lógica de leitura com uma identidade própria, usando um diagrama do processo de trabalho, componentes vetoriais locais e botões e cartões ligados por links HTML do GitHub. [Perfil de referência](https://github.com/dutrapedro06/dutrapedro06/tree/8dd9dad2b2e4f6333f7096e559fef42262d624b9)
 
 - Os SVGs abaixo de 600 px são servidos por `<picture>` para o banner, resumo profissional, cartão principal do DÔBLA e cartão de atividade. Os cartões menores usam largura fixa com limite de 100% imposto pelo GitHub e passam para uma coluna quando a dupla não cabe.
-- Os efeitos de entrada, varredura e crescimento dos gráficos usam CSS interno dos SVGs. Os efeitos são finitos e respeitam a preferência de movimento reduzido. Todos os componentes têm uma pose estática legível.
+- Os efeitos de entrada e crescimento dos gráficos usam CSS interno. O SVG usa SMIL para alternar textos, deslocar traços e variar as cores do título e dos indicadores. A preferência por movimento reduzido desativa deslocamentos e alternância de texto, preservando as transições suaves de cor.
 - A interação ocorre nos links e nas seções expansíveis nativas do GitHub. Recursos que precisariam de JavaScript dentro de imagens, como menus, cliques nas células do calendário ou tooltips personalizados embutidos no README, ficam representados por imagens e links para a atividade nativa. [SVG usado como imagem](https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image) · [Seções expansíveis no GitHub](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-collapsed-sections)
 
 ## Atualizar conteúdo
@@ -47,7 +47,7 @@ Para acrescentar um projeto, adicione um objeto à lista `projetos`. O primeiro 
 }
 ```
 
-Para alterar uma categoria em `tecnologias`, edite `itens` ou substitua um par `[identificador, rótulo]` em `icones`. Mantenha até quatro ícones gráficos em cada cartão. O identificador aponta para um traçado em `config/icones.json` ou um pictograma local de `scripts/componentes.py`. A paleta vem de `config/tema.json`. A lista `calor` contém cinco cores, da célula sem atividade ao nível mais alto.
+Para alterar uma categoria em `tecnologias`, edite as entradas `[identificador, rótulo, cor, contexto]` em `icones`. Use o contexto comprovado para cada competência. Os seis cartões distinguem atuação profissional, prática, experimentação, estudo, formação acadêmica, laboratório e uso em projetos autorais. O identificador aponta para um vetor local ou um pictograma de `scripts/componentes.py`. A paleta vem de `config/tema.json`. A lista `calor` contém cinco cores, da célula sem atividade ao nível mais alto.
 
 Para atualizar o currículo, substitua `docs/curriculo-hadyel-oliveira.pdf` pelo arquivo aprovado e sincronize os fatos relevantes no JSON. O gerador usa o caminho estável do PDF. Revise também o conteúdo embutido e os contatos do novo arquivo. O repositório é público.
 

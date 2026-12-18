@@ -12,9 +12,14 @@
   "cianoProfundo": "#112938",
   "calor": [
     "#272840",
-    "#4b3b81",
-    "#7959c7",
-    "#ad88fa",
-    "#64e0ed"
-  ]
+    "#583a8e",
+    "#9a65e3",
+    "#55cbd7",
+    "#f9d778"
+  ],
+  "laranja": "#ffad75",
+  "dourado": "#f9d778",
+  "rosa": "#f79aca",
+  "verdeProfundo": "#14392c",
+  "laranjaProfundo": "#452b27"
 }

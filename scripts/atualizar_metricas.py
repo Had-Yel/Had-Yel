@@ -17,7 +17,7 @@ MONTH = ("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "
 CHART_MOTION = """
 .rise {animation:rise .66s ease-out both;}
 .day {animation:appear .53s ease-out both;}
-.prism {transform-box:fill-box;transform-origin:center bottom;animation:grow .77s cubic-bezier(.16,.75,.28,1) both;}
+.prism {transform-box:fill-box;transform-origin:center bottom;animation:grow 1.12s cubic-bezier(.16,.75,.28,1) both;}
 .bar {transform-box:fill-box;transform-origin:left center;animation:extend .78s cubic-bezier(.16,.75,.28,1) both;}
 @keyframes rise {from{opacity:.22;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @keyframes appear {from{opacity:.23}to{opacity:1}}
@@ -39,7 +39,13 @@ def summary(days, restricted, lifetime, stats, compact=False):
         ("Estrelas recebidas", stats["stars"]),
         ("Forks recebidos", stats["forks"]),
     ]
-    body = panel(height, width) + text(24, 36, "Atividade e repositórios", 24, weight=750)
+    body = (
+        panel(height, width)
+        + text(24, 36, "Atividade e repositórios", 24, weight=750)
+        + f'<circle cx="{width-28}" cy="28" r="5" fill="{CYAN}">'
+          f'<animate attributeName="fill" values="{CYAN};{THEME["menta"]};{THEME["dourado"]};{CYAN}" '
+          'dur="8s" repeatCount="indefinite"/></circle>'
+    )
     for index, (label, value) in enumerate(entries):
         if compact:
             x = 24 + 221*(index % 2)

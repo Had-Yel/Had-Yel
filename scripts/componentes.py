@@ -6,8 +6,25 @@ BG, PANEL, BORDER, INK, MUTED, VIOLET, CYAN = (
     THEME[key] for key in ("fundo", "painel", "borda", "texto", "suave", "violeta", "ciano")
 )
 BRAND_ICONS = config("icones")
+COLOR_ICONS = config("icones-devicon")
 
 PICTOGRAMS = {
+    "spark": "M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z",
+    "books": "M3 4h7l2 3 2-3h7v15h-7l-2 2-2-2H3Zm9 3v14",
+    "console": "M2 4h20v16H2Zm4 5 3 3-3 3m6 0h5",
+    "blocks": "M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z",
+    "repeat": "M4 11V6h14l-3-3M20 13v5H6l3 3",
+    "network": "M12 4v5m0 0-8 5m8-5 8 5M9 2h6v5H9ZM1 14h6v6H1Zm16 0h6v6h-6Z",
+    "person": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 1 1 16 0",
+    "contacts": "M3 5h18v14H3Zm7 6a2 2 0 1 0-4 0 2 2 0 1 0 4 0ZM6 16h4m4-5h3m-3 4h3",
+    "chat": "M3 4h18v13H10l-5 4v-4H3Zm5 7h.01m4 0h.01m4 0h.01",
+    "plug": "M8 3v6m8-6v6M5 9h14v3a7 7 0 0 1-7 7v3m-7-10a7 7 0 0 0 7 7",
+    "key": "M10 13a5 5 0 1 1 4-4l7 7v4h-4v-3h-3Z",
+    "bidirectional": "M3 7h17l-4-4m5 14H4l4 4",
+    "database": "M3 6c0-2 4-4 9-4s9 2 9 4-4 4-9 4-9-2-9-4Zm0 0v12c0 2 4 4 9 4s9-2 9-4V6M3 12c0 2 4 4 9 4s9-2 9-4",
+    "bolt": "m14 2-9 12h6l-1 8 9-12h-6Z",
+    "radar": "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-5a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-5 7-7",
+    "search": "M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 6 6",
     "linkedin": "M4 9v11M4 5h.01M9 20V9m0 4a4 4 0 0 1 8 0v7",
     "pdf": "M6 2h8l4 4v16H6Zm8 0v5h4M9 12h6m-6 4h6",
     "projetos": "M2 19V5h7l2 3h11v11Z",
@@ -28,14 +45,20 @@ REVEAL = """
 @keyframes enter {from{opacity:.18;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 """
 
-CARD_MOTION = """
-.sweep {animation:sweep 4.8s ease-in-out 2 backwards;}
-@keyframes sweep {0%{transform:translateX(-136px)}65%,100%{transform:translateX(900px)}}
+MOTION_LAYERS = """
+.still-layer {display:none}
+@media(prefers-reduced-motion:reduce){.motion-layer{display:none}.still-layer{display:inline}}
 """
 
 
 def icon(key, x, y, color, size=24):
     transform = f'transform="translate({x} {y}) scale({size / 24})"'
+    if key in COLOR_ICONS:
+        logo = COLOR_ICONS[key]
+        return (
+            f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="{logo["viewBox"]}">'
+            f'{logo["body"]}</svg>'
+        )
     if key in BRAND_ICONS:
         return f'<path {transform} fill="{color}" d="{BRAND_ICONS[key]}"/>'
     return (
@@ -77,7 +100,7 @@ def flow(x, y, compact):
         f'<rect width="{width}" height="236" rx="13" fill="{BG}" fill-opacity=".8" stroke="{BORDER}"/>'
         + text(18, 28, "DO REQUISITO À ENTREGA", 12, MUTED, mono=True, weight=700, tracking="1.25")
         + f'<path d="M41 60v136" stroke="{BORDER}" stroke-width="2"/>'
-        + f'<path class="scan" d="M41 60v136" stroke="{CYAN}" stroke-width="2" stroke-dasharray="20 136"/>'
+        + f'<path d="M253 65v136" stroke="{BORDER}" stroke-width="1.5"/>'
     )
     for index, (key, title, subtitle) in enumerate(labels):
         top = 44 + index * 62
@@ -88,18 +111,22 @@ def flow(x, y, compact):
             + icon(key, 33, top+15, accent, 17)
             + text(68, top+21, title, 16, INK, weight=700)
             + text(68, top+39, subtitle, 13, MUTED)
+            + f'<circle cx="251" cy="{top+25}" r="3.5" fill="{accent}" opacity=".65"/>'
+            + f'<circle class="motion-layer" cx="251" cy="{top+25}" r="7" fill="{accent}" opacity="0">'
+            + f'<animate attributeName="opacity" values="0;.64;0;0" keyTimes="0;.15;.35;1" '
+            + f'begin="{index * 1.2}s" dur="3.6s" repeatCount="indefinite"/></circle>'
         )
     return body + "</g>"
 
 
 def hero(profile, compact=False):
-    width, height = (458, 338) if compact else (880, 320)
+    width, height = (458, 366) if compact else (880, 320)
     x = 29 if compact else 39
-    name = profile["nome"].rsplit(" ", 1)
+    first, surname = profile["nomePainel"].rsplit(" ", 1)
     title = profile["cargo"]
-    scale = 48 if compact else 59
-    role_size = 24 if compact else 27
+    scale = 50 if compact else 63
     meta = "@" + profile["usuario"] + "  /  " + profile["local"]
+    gold, peach, mint = (THEME[key] for key in ("dourado", "laranja", "menta"))
     definitions = f"""
 <defs>
   <linearGradient id="back" x2="1" y2="1">
@@ -107,7 +134,15 @@ def hero(profile, compact=False):
     <stop offset="1" stop-color="{THEME["cianoProfundo"]}"/>
   </linearGradient>
   <linearGradient id="name">
-    <stop stop-color="{INK}"/><stop offset=".45" stop-color="{VIOLET}"/><stop offset="1" stop-color="{CYAN}"/>
+    <stop stop-color="{INK}"/><stop offset=".48" stop-color="{VIOLET}"/>
+    <stop offset="1" stop-color="{CYAN}">
+      <animate attributeName="stop-color" values="{CYAN};{mint};{gold};{peach};{CYAN}"
+               dur="11s" repeatCount="indefinite"/>
+    </stop>
+  </linearGradient>
+  <linearGradient id="signal">
+    <stop stop-color="{VIOLET}" stop-opacity="0"/><stop offset=".50" stop-color="{VIOLET}"/>
+    <stop offset=".78" stop-color="{CYAN}"/><stop offset="1" stop-color="{gold}" stop-opacity="0"/>
   </linearGradient>
   <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
     <circle cx="3" cy="3" r=".9" fill="{VIOLET}" opacity=".25"/>
@@ -119,32 +154,50 @@ def hero(profile, compact=False):
     body += (
         f'<g clip-path="url(#frame)"><rect width="{width}" height="{height}" fill="url(#dots)" opacity=".46"/>'
         f'<path d="M{width-235} 0l96 0 139 139v42ZM{width-58} 0h58v58Z" fill="{VIOLET}" opacity=".085"/>'
-        f'<path d="M0 {height-25}H{width}" fill="none" stroke="{VIOLET}" stroke-opacity=".13"/>'
-        f'<path class="rail" d="M0 {height-25}H{width}" fill="none" stroke="{CYAN}" stroke-width="2" '
-        'stroke-dasharray="100 1120" opacity=".65"/></g>'
+        f'<path d="M0 {height-25}H{width}" fill="none" stroke="{VIOLET}" stroke-opacity=".21"/>'
+        f'<rect class="motion-layer" y="{height-26}" width="272" height="3" x="-272" fill="url(#signal)">'
+        f'<animate attributeName="x" values="-272;{width};{width}" keyTimes="0;.85;1" dur="5.4s" repeatCount="indefinite"/>'
+        "</rect></g>"
     )
     body += (
         f'<circle cx="{x+4}" cy="39" r="4" fill="{CYAN}"/>'
         + text(x+16, 44, meta, 14 if compact else 15, MUTED, mono=True)
         + '<g class="enter">'
-        + text(x, 112, name[0], scale, INK, weight=800)
-        + text(x, 169, name[1], scale + 4, "url(#name)", weight=800)
-        + f'<path d="M{x} 190h71m6 0h24" stroke="{VIOLET}" stroke-width="3" stroke-linecap="round"/>'
-        + text(x, 226, title, role_size, INK, weight=700)
+        + text(x, 115, first, scale, INK, weight=800)
+        + text(x, 172, surname, scale + 7, "url(#name)", weight=800)
+        + f'<path d="M{x} 193h71" stroke="{VIOLET}" stroke-width="3" stroke-linecap="round"/>'
+        + f'<path d="M{x+79} 193h26" stroke="{gold}" stroke-width="3" stroke-linecap="round"/>'
+        + text(x, 228, title, 24 if compact else 27, INK, weight=700)
         + "</g>"
+        + animated_focus(x, 260)
     )
     if compact:
-        body += flow(x, 248, True)
+        body += flow(x, 277, True)
     else:
-        body += text(x, 261, "Software  /  IA aplicada  /  Automação  /  Integrações", 16, CYAN, weight=600)
         body += '<g class="enter later">' + flow(552, 33, False) + "</g>"
-    motion = REVEAL + """
-.rail {animation: rail 5s linear 3;}
-.scan {animation: scan 3.8s ease-in-out 3;}
-@keyframes rail {from{stroke-dashoffset:100}to{stroke-dashoffset:-1080}}
-@keyframes scan {from{stroke-dashoffset:20}to{stroke-dashoffset:-136}}
-"""
-    return svg(f'{profile["nome"]} | {title}', height, body, width, motion)
+    return svg(f'{profile["nomePainel"]} | {title}', height, body, width, REVEAL + MOTION_LAYERS)
+
+
+def animated_focus(x, y):
+    points = [
+        ("Arquitetura de software", "dourado", "1;1;0;0;1", "0;.28;.33;.95;1"),
+        ("Inteligência artificial aplicada", "ciano", "0;0;1;1;0;0", "0;.33;.38;.61;.66;1"),
+        ("Automação e integrações", "menta", "0;0;1;1;0", "0;.66;.71;.95;1"),
+    ]
+    body = text(x, y, "›", 22, THEME["dourado"], weight=700)
+    body += '<g class="still-layer">' + text(
+        x+23, y, "Software, IA, automação e integrações", 16, CYAN, weight=700
+    ) + "</g>"
+    body += '<g class="motion-layer">'
+    for index, (label, color, values, times) in enumerate(points):
+        body += (
+            f'<g opacity="{int(index == 0)}">'
+            f'<animate attributeName="opacity" values="{values}" keyTimes="{times}" '
+            'dur="9s" repeatCount="indefinite"/>'
+            + text(x+23, y, label, 17, THEME[color], weight=700)
+            + "</g>"
+        )
+    return body + "</g>"
 
 
 def section_title(label, number, accent):
@@ -161,12 +214,16 @@ def section_title(label, number, accent):
 
 def button(label, glyph, width, primary=False):
     height = 44
-    fill = VIOLET if primary else PANEL
+    accent = THEME[{"linkedin": "ciano", "pdf": "dourado", "projetos": "violeta", "github": "menta"}[glyph]]
+    fill = "url(#button)"
     ink = "#160f25" if primary else INK
+    background = THEME["laranja"] if primary else PANEL
     body = (
-        f'<rect x=".5" y=".5" width="{width-1}" height="43" rx="9" fill="{fill}" '
-        f'stroke="{VIOLET if primary else BORDER}"/>'
-        + icon(glyph, 10, 12, ink if primary else CYAN, 19)
+        f'<defs><linearGradient id="button"><stop stop-color="{accent}" stop-opacity="{1 if primary else .22}"/>'
+        f'<stop offset="1" stop-color="{background}"/></linearGradient></defs>'
+        f'<rect x=".5" y=".5" width="{width-1}" height="43" rx="9" fill="{PANEL}" stroke="{accent}" stroke-opacity=".60"/>'
+        f'<rect x="1" y="1" width="{width-2}" height="42" rx="8" fill="{fill}"/>'
+        + icon(glyph, 10, 12, ink if primary else accent, 19)
         + text(37, 28, label, 15, ink, weight=730)
         + icon("arrow", width-23, 14, ink if primary else MUTED, 15)
     )
@@ -181,7 +238,10 @@ def project_card(project, wide=False):
     label = "Ver repositório público" if project.get("link") else "Ver visão geral"
     body = (
         surface(width, height, accent)
-        + f'<rect class="sweep" y="1" width="124" height="2" rx="1" fill="{accent}" fill-opacity=".84"/>'
+        + f'<path d="M17 1H{width-17}" stroke="{accent}" stroke-opacity=".35"/>'
+        + f'<path class="motion-layer" d="M17 1H{width-17}" stroke="{accent}" stroke-width="2" stroke-dasharray="79 {width}">'
+          f'<animate attributeName="stroke-dashoffset" values="79;-{width};-{width}" keyTimes="0;.77;1" '
+          'dur="5.6s" repeatCount="indefinite"/></path>'
         + f'<rect x="20" y="17" width="31" height="31" rx="7" fill="{accent}" fill-opacity=".17"/>'
         + icon(project["tema"], 25, 22, accent, 21)
         + text(62, 37, stage, 14, accent, mono=True, weight=700)
@@ -204,22 +264,30 @@ def project_card(project, wide=False):
             + icon(project["tema"], 27, 27, accent, 40)
             + "</g>"
         )
-    return svg(project["nome"] + " | " + stage, height + 8, body, width, CARD_MOTION)
+    return svg(project["nome"] + " | " + stage, height + 8, body, width, MOTION_LAYERS)
 
 
-def skill_card(group):
-    width, height = 414, 194
+def skill_card(group, rows):
+    width, height = 414, 75 + rows * 62
     accent = THEME[group["acento"]]
-    body = surface(width, height, accent) + text(20, 34, group["grupo"], 22, INK, weight=750)
-    for col, (glyph, label) in enumerate(group["icones"]):
-        x = 20 + col*97
+    label_size = 19 if len(group["grupo"]) > 28 else 22
+    body = surface(width, height, accent) + text(19, 35, group["grupo"], label_size, INK, weight=760)
+    for index, (glyph, label, color, context) in enumerate(group["icones"]):
+        x, y = 15 + (index % 2) * 193, 54 + (index // 2) * 62
         body += (
-            f'<rect x="{x}" y="53" width="83" height="43" rx="8" fill="{BG}" stroke="{BORDER}"/>'
-            + icon(glyph, x + 30, 62, accent, 23)
-            + text(x+41, 119, label, 14, INK, anchor="middle", weight=700)
+            f'<rect x="{x}" y="{y}" width="189" height="55" rx="9" fill="{BG}" stroke="{BORDER}"/>'
+            f'<rect x="{x+6}" y="{y+8}" width="39" height="39" rx="8" fill="{color}" fill-opacity=".16"/>'
+            + icon(glyph, x + (9 if glyph == "oracle" else 13), y + (11 if glyph == "oracle" else 15),
+                   color, 33 if glyph == "oracle" else 25)
+            + lines(x+52, y+18, label, columns=16, step=14, size=15, color=INK, weight=710)
+            + text(x+52, y+46, context, 12, MUTED)
         )
-    body += lines(20, 148, " · ".join(group["itens"]), columns=49, step=18, size=14, color=MUTED)
-    caption = group["grupo"] + " | " + ", ".join(label for _, label in group["icones"])
+    if group.get("nota"):
+        y = 69 + ((len(group["icones"])+1)//2) * 62
+        body += lines(19, y+1, group["nota"], columns=47, step=21, size=16, color=MUTED)
+    caption = group["grupo"] + " | " + ", ".join(
+        f"{label} ({context})" for _, label, _, context in group["icones"]
+    )
     return svg(caption, height + 8, body, width)
 
 
@@ -236,7 +304,7 @@ def footer(profile):
         + icon("rede", 800, 30, CYAN, 47)
     )
     motion = """
-.footer-line {animation: rail 5s linear 3;}
+.footer-line {animation: rail 6s linear infinite;}
 @keyframes rail {from{stroke-dashoffset:90}to{stroke-dashoffset:-925}}
 """
     return svg(profile["nome"] + " | " + profile["local"], height, body, css=motion)

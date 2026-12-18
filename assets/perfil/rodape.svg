@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" xml:lang="pt-BR" width="880" height="112" viewBox="0 0 880 112" role="img" aria-labelledby="title">
 <title id="title">Hadyel de Souza Oliveira | Palhoça, SC</title>
 <style>
-.footer-line {animation: rail 5s linear 3;}
+.footer-line {animation: rail 6s linear infinite;}
 @keyframes rail {from{stroke-dashoffset:90}to{stroke-dashoffset:-925}}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>

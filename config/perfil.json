@@ -82,7 +82,7 @@
       "id": "dobla-cloud",
       "nome": "DÔBLA Cloud",
       "chamada": "Infraestrutura experimental",
-      "acento": "lilas",
+      "acento": "laranja",
       "tema": "infra",
       "etapa": "Privado · Laboratório",
       "resumo": "Laboratório de serviços remotos para agentes, com experimentos de hospedagem, publicação de APIs e integração entre ambientes.",
@@ -141,125 +141,327 @@
   "tecnologias": [
     {
       "id": "software",
-      "grupo": "Software",
+      "grupo": "Desenvolvimento de software",
       "acento": "violeta",
       "icones": [
         [
           "python",
-          "Python"
+          "Python",
+          "#76aeea",
+          "Profissional"
+        ],
+        [
+          "javascript",
+          "JavaScript",
+          "#f7df1e",
+          "Profissional"
         ],
         [
           "typescript",
-          "TypeScript"
+          "TypeScript",
+          "#458fe1",
+          "Profissional"
+        ],
+        [
+          "c",
+          "C",
+          "#a8b9ec",
+          "Estudo"
+        ],
+        [
+          "nodedotjs",
+          "Node.js",
+          "#7ccc70",
+          "Profissional"
+        ],
+        [
+          "deno",
+          "Deno",
+          "#f5f3fc",
+          "Profissional"
+        ],
+        [
+          "html",
+          "HTML",
+          "#ff8052",
+          "Prática"
+        ],
+        [
+          "css",
+          "CSS",
+          "#54b4f5",
+          "Prática"
         ],
         [
           "react",
-          "React"
+          "React",
+          "#61dafb",
+          "Profissional"
+        ],
+        [
+          "nextdotjs",
+          "Next.js",
+          "#f3edff",
+          "Prática"
         ],
         [
           "fastapi",
-          "FastAPI"
+          "FastAPI",
+          "#16c6aa",
+          "Prática"
         ]
-      ],
-      "itens": [
-        "JavaScript",
-        "Node.js",
-        "Deno",
-        "Next.js",
-        "HTML/CSS",
-        "Git",
-        "Testes e depuração"
       ]
     },
     {
-      "id": "automacao",
-      "grupo": "IA e automação",
+      "id": "ia",
+      "grupo": "Inteligência artificial",
       "acento": "ciano",
       "icones": [
         [
-          "n8n",
-          "n8n"
-        ],
-        [
-          "modelcontextprotocol",
-          "MCP"
+          "spark",
+          "LLMs",
+          "#d3a8ff",
+          "Profissional"
         ],
         [
           "agent",
-          "LLMs"
+          "Agentes de IA",
+          "#87e8f7",
+          "Profissional"
+        ],
+        [
+          "books",
+          "RAG",
+          "#a6eb82",
+          "Profissional"
+        ],
+        [
+          "modelcontextprotocol",
+          "MCP",
+          "#f2e4ff",
+          "Experimentação"
+        ],
+        [
+          "console",
+          "Prompt Engineering",
+          "#ffd779",
+          "Prática"
+        ],
+        [
+          "blocks",
+          "Harness Engineering",
+          "#b99cff",
+          "DÔBLA Forge"
+        ],
+        [
+          "repeat",
+          "Loop Engineering",
+          "#ffad76",
+          "DÔBLA Forge"
+        ],
+        [
+          "network",
+          "Arquitetura multiagentes",
+          "#65d5f1",
+          "DÔBLA Forge"
+        ],
+        [
+          "person",
+          "Human-in-the-loop",
+          "#9cdda1",
+          "Profissional"
+        ]
+      ]
+    },
+    {
+      "id": "integracoes",
+      "grupo": "Automação e integração de sistemas",
+      "acento": "laranja",
+      "icones": [
+        [
+          "n8n",
+          "n8n",
+          "#ff7c94",
+          "Profissional"
+        ],
+        [
+          "contacts",
+          "DataCrazy",
+          "#f0a4fa",
+          "Profissional"
+        ],
+        [
+          "chat",
+          "ManyChat",
+          "#80bdff",
+          "Profissional"
+        ],
+        [
+          "plug",
+          "APIs REST",
+          "#ffb67b",
+          "Profissional"
         ],
         [
           "route",
-          "RAG"
+          "Webhooks",
+          "#75e2f4",
+          "Profissional"
+        ],
+        [
+          "json",
+          "JSON",
+          "#f7da7c",
+          "Profissional"
+        ],
+        [
+          "key",
+          "OAuth",
+          "#a5e9a2",
+          "Profissional"
+        ],
+        [
+          "bidirectional",
+          "WebSocket",
+          "#c8aaff",
+          "Prática"
+        ],
+        [
+          "google",
+          "Google APIs",
+          "#63a6ff",
+          "Profissional"
+        ],
+        [
+          "googleappsscript",
+          "Google Apps Script",
+          "#7dbbff",
+          "Profissional"
         ]
-      ],
-      "itens": [
-        "Agentes conversacionais",
-        "Engenharia de prompts",
-        "Chamadas de ferramentas",
-        "Google Apps Script",
-        "DataCrazy"
+      ]
+    },
+    {
+      "id": "infraestrutura",
+      "grupo": "Infraestrutura",
+      "acento": "dourado",
+      "icones": [
+        [
+          "linux",
+          "Linux",
+          "#f7dc75",
+          "Prática"
+        ],
+        [
+          "docker",
+          "Docker",
+          "#58b9fb",
+          "Prática"
+        ],
+        [
+          "nginx",
+          "Nginx",
+          "#41d48a",
+          "Prática"
+        ],
+        [
+          "oracle",
+          "Oracle Cloud",
+          "#fd6e62",
+          "Prática"
+        ],
+        [
+          "git",
+          "Git",
+          "#ff7856",
+          "Profissional"
+        ],
+        [
+          "github",
+          "GitHub",
+          "#f3ecff",
+          "Profissional"
+        ],
+        [
+          "githubactions",
+          "GitHub Actions",
+          "#59aaff",
+          "Portfólio"
+        ]
       ]
     },
     {
       "id": "dados",
-      "grupo": "Dados e integrações",
-      "acento": "lilas",
-      "icones": [
-        [
-          "postgresql",
-          "PostgreSQL"
-        ],
-        [
-          "supabase",
-          "Supabase"
-        ],
-        [
-          "json",
-          "JSON"
-        ],
-        [
-          "route",
-          "Webhooks"
-        ]
-      ],
-      "itens": [
-        "SQL",
-        "APIs REST",
-        "HTTP",
-        "Edge Functions",
-        "OAuth",
-        "Google APIs"
-      ]
-    },
-    {
-      "id": "seguranca",
-      "grupo": "Infraestrutura e segurança",
+      "grupo": "Bancos de dados",
       "acento": "menta",
       "icones": [
         [
-          "linux",
-          "Linux"
+          "database",
+          "SQL",
+          "#70e0f6",
+          "Profissional"
         ],
         [
-          "docker",
-          "Docker"
+          "postgresql",
+          "PostgreSQL",
+          "#7cb3ef",
+          "Profissional"
         ],
         [
-          "nginx",
-          "Nginx"
+          "supabase",
+          "Supabase",
+          "#3fcf8e",
+          "Profissional"
+        ],
+        [
+          "bolt",
+          "Edge Functions",
+          "#77e2ab",
+          "Profissional"
+        ]
+      ],
+      "nota": "Persistência, consultas e processamento de eventos para integrações e painéis."
+    },
+    {
+      "id": "seguranca",
+      "grupo": "Segurança da informação",
+      "acento": "lilas",
+      "icones": [
+        [
+          "owasp",
+          "OWASP",
+          "#f6cd84",
+          "Estudo"
         ],
         [
           "shield",
-          "Acesso"
+          "Segurança de aplicações",
+          "#c3a4ff",
+          "Prática"
+        ],
+        [
+          "network",
+          "Redes de computadores",
+          "#75daef",
+          "Acadêmico"
+        ],
+        [
+          "radar",
+          "Nmap",
+          "#86bbff",
+          "Laboratório"
+        ],
+        [
+          "burpsuite",
+          "Burp Suite",
+          "#ff9a67",
+          "Laboratório"
+        ],
+        [
+          "search",
+          "Análise de vulnerabilidades",
+          "#f2a1c8",
+          "Estudo"
         ]
-      ],
-      "itens": [
-        "Oracle Cloud (prática)",
-        "Redes e TCP/IP",
-        "Autenticação",
-        "OWASP Top 10",
-        "LGPD"
       ]
     }
   ],
@@ -269,5 +471,6 @@
     "Libras básico"
   ],
   "local": "Palhoça, SC",
-  "disponibilidade": "Disponível para oportunidades PJ, CLT e estágio."
+  "disponibilidade": "Disponível para oportunidades PJ, CLT e estágio.",
+  "nomePainel": "Hadyel Oliveira"
 }

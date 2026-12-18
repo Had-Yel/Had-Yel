@@ -82,7 +82,7 @@ def collect(token):
         if repo["fork"]:
             continue
         url = f"{API}/repos/{quote(USER, safe='')}/{quote(repo['name'], safe='')}/languages"
-        sizes = {name: size for name, size in json.loads(fetch(url)).items()
+        sizes = {name: size for name, size in json.loads(fetch(url, os.environ.get("PUBLIC_STATS_TOKEN"))).items()
                  if name not in IGNORED_LANGS}
         total = sum(sizes.values())
         if total:

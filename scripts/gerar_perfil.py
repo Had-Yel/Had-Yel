@@ -1,160 +1,226 @@
-"""Gera o README e os SVGs editoriais a partir dos arquivos de configuração."""
+"""Gera o README, as páginas do portfólio e seus SVGs editoriais."""
 
 import argparse
 from html import escape
 
-from visual import THEME, config, panel, svg, text, write_text
+from componentes import button, footer, hero, icon, project_card, section_title, skill_card, surface
+from visual import THEME, config, svg, text, write_text
 
 ASSETS = "assets/perfil"
-VIOLET, CYAN, MUTED = (THEME[key] for key in ("violeta", "ciano", "suave"))
-
-PICTOGRAMS = {
-    "rede": '<path d="M0 12 22 0 44 12 22 25ZM0 12v19l22 13 22-13V12M22 25v19"/>',
-    "camadas": '<path d="M0 12 22 0 44 12 22 25ZM0 22l22 13 22-13M0 31l22 13 22-13"/>',
-    "infra": '<rect x="1" y="3" width="42" height="15" rx="3"/>'
-             '<rect x="1" y="24" width="42" height="15" rx="3"/>'
-             '<path d="M8 10h2m4 0h2M8 31h2m4 0h2"/>',
+PDF = "docs/curriculo-hadyel-oliveira.pdf"
+DOBLA = "docs/ecossistema-dobla.md"
+SECTIONS = [
+    ("sobre-mim", "Sobre mim", "violeta"),
+    ("experiencia", "Experiência e formação", "ciano"),
+    ("projetos-autorais", "Ecossistema DÔBLA", "lilas"),
+    ("casos-profissionais", "Projetos profissionais", "menta"),
+    ("tecnologias", "Tecnologias", "violeta"),
+    ("atividade-no-github", "Atividade no GitHub", "ciano"),
+    ("contato", "Contato e currículo", "lilas"),
+]
+BUTTONS = {
+    "linkedin": ("LinkedIn", "linkedin", 129, False),
+    "curriculo": ("Currículo em PDF", "pdf", 197, True),
+    "projetos": ("Projetos", "projetos", 129, False),
+    "github": ("Repositórios", "github", 150, False),
 }
 
 
-def banner(profile):
-    height = 240
-    name, title = profile["nome"], profile["cargo"]
-    bg = THEME["fundo"]
-    ornament = (
-        '<path d="M646 61 726 25l85 36v89l-85 44-80-44Z"/>'
-        '<path d="M646 61l80 41 85-41M726 102v92M687 82V43m80 39V43'
-        'M687 82l39-18 41 18v47l-41 21-39-21Zm0 47-41 21m121-21 44 21"/>'
-        '<circle cx="726" cy="102" r="4" fill="currentColor"/>'
-    )
-    detail = (
-        f'<path d="M704 101l22 11 22-11m-22 11v22M739 148l29-15" '
-        f'fill="none" stroke="{CYAN}" opacity=".75" stroke-width="2"/>'
-    )
-    body = f"""
-<defs>
-  <linearGradient id="bg"><stop stop-color="{bg}"/><stop offset="1" stop-color="{THEME["painel"]}"/></linearGradient>
-  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
-    <circle cx="2" cy="2" r="1" fill="{VIOLET}" opacity=".18"/>
-  </pattern>
-</defs>
-<style>
-  .pulse {{ animation: pulse 4s ease-in-out 3; }}
-  .signal {{ stroke-dasharray: 8 210; animation: signal 4s ease-out 3; }}
-  @keyframes pulse {{ 0%, 100% {{ opacity: .45 }} 46% {{ opacity: .95 }} }}
-  @keyframes signal {{ from {{ stroke-dashoffset: 0 }} to {{ stroke-dashoffset: -218 }} }}
-  @media (prefers-reduced-motion: reduce) {{ .pulse, .signal {{ animation: none }} }}
-</style>
-<rect x=".5" y=".5" width="879" height="239" rx="18" fill="url(#bg)" stroke="{THEME["borda"]}"/>
-<rect x="623" y="14" width="240" height="173" rx="18" fill="url(#dots)"/>
-<path d="M32 212H848M32 28h62" stroke="{VIOLET}" stroke-opacity=".4"/>
-<path class="signal" d="M32 212H848" stroke="{CYAN}" stroke-width="2"/>
-<g class="pulse" color="{VIOLET}" stroke="currentColor" fill="none" opacity=".68" stroke-width="1.5">
-  {ornament}
-</g>
-{detail}
-{text(32, 65, "@" + profile["usuario"], 18, CYAN, mono=True, weight=600)}
-{text(32, 119, name, 47, weight=700)}
-{text(34, 157, title, 25, VIOLET, weight=650)}
-{text(34, 189, "  /  ".join(profile["especialidades"]), 16, MUTED)}
-"""
-    return svg(f"{name} | {title}", height, body)
+def image(file, alt, width):
+    return f'<img src="{escape(file, quote=True)}" width="{width}" alt="{escape(alt, quote=True)}" />'
 
 
-def project_card(project):
-    height = 104
-    color = THEME[project["acento"]]
-    art = PICTOGRAMS[project["tema"]]
-    body = (
-        panel(height)
-        + f'<path d="M.6 16v72" stroke="{color}" stroke-width="2"/>'
-        + f'<g transform="translate(798 30)" stroke="{color}" fill="none" stroke-width="1.5">{art}</g>'
-        + text(26, 42, project["nome"], 28, weight=700)
-        + text(26, 73, project["chamada"], 19, MUTED)
-        + text(765, 58, project["etapa"], 16, color, mono=True, anchor="end")
-    )
-    return svg(f'{project["nome"]} | {project["chamada"]}', height, body)
+def link(href, content):
+    return f'<a href="{escape(href, quote=True)}">{content}</a>'
 
 
-def img(source, alt):
-    return f'<img src="{escape(source, quote=True)}" width="880" alt="{escape(alt, quote=True)}" />'
+def row(*children):
+    return '<p align="center">\n' + "\n".join(children) + "\n</p>"
 
 
-def project_section(project):
-    card = img(f'{ASSETS}/{project["id"]}.svg', project["chamada"])
-    link = project.get("link")
-    lines = [f'### {project["nome"]}', "", card, "", project["resumo"], "",
-             "**Tecnologias e práticas**  " + ", ".join(project["tecnologias"])]
-    if link:
-        lines.extend(["", f"[Ver a versão pública]({link})"])
+def picture(file, mobile, alt):
+    content = image(file, alt, 880)
+    return f'<picture><source media="(max-width: 600px)" srcset="{mobile}" />{content}</picture>'
+
+
+def navigation(profile, buttons):
+    links = {
+        "linkedin": profile["linkedin"],
+        "curriculo": PDF,
+        "projetos": "#projetos-autorais",
+        "github": f'https://github.com/{profile["usuario"]}?tab=repositories',
+    }
+    return row(*(link(links[key], image(
+        f"{ASSETS}/botao-{key}.svg", BUTTONS[key][0], BUTTONS[key][2]
+    )) for key in buttons))
+
+
+def section(index):
+    slug, title, _ = SECTIONS[index]
+    return [f'<a name="{slug}"></a>', "", f"## {image(f'{ASSETS}/secao-{slug}.svg', title, 480)}", ""]
+
+
+def cases_markdown(cases):
+    lines = []
+    for case in cases:
+        lines += [
+            f'<details>\n<summary><strong>{escape(case["titulo"])}</strong></summary>',
+            "", f'**Problema.** {case["problema"]}',
+            "", f'**Solução e integrações.** {case["solucao"]}',
+            "", f'**Minha participação.** {case["participacao"]}',
+        ]
+        if case.get("evidencia"):
+            lines += ["", f'**Evidência.** {case["evidencia"]}']
+        lines += ["", "</details>", ""]
     return lines
 
 
+def ecosystem_page(profile):
+    lines = [
+        "<!-- Gerado a partir de config/perfil.json. -->", "",
+        "# Ecossistema DÔBLA", "",
+        "DÔBLA reúne uma aplicação para coordenar agentes, um método para estruturar projetos e um laboratório para experimentar serviços de infraestrutura.",
+    ]
+    for project in profile["projetos"]:
+        lines += [
+            "", f'<a name="{escape(project["id"], quote=True)}"></a>', "", f'## {project["nome"]}', "",
+            f'**{project["etapa"]}** · {project["chamada"]}', "",
+            project["resumo"], "",
+            "**Tecnologias e práticas**<br />" + ", ".join(project["tecnologias"]),
+        ]
+        if project.get("link"):
+            lines += ["", f'[Acessar a versão pública]({project["link"]})']
+    return "\n".join([*lines, "", "[Voltar ao portfólio](../README.md#projetos-autorais)", ""])
+
+
+def project_link(project, width):
+    url = project.get("link", f'{DOBLA}#{project["id"]}')
+    alt = f'{project["nome"]} · {project["etapa"]}. {project["resumo"]}'
+    file = f'{ASSETS}/{project["id"]}.svg'
+    if width == 880:
+        return link(url, picture(file, f'{ASSETS}/{project["id"]}-mobile.svg', alt))
+    return link(url, image(file, alt, width))
+
+
 def profile_markdown(profile):
-    name, title = profile["nome"], profile["cargo"]
+    slug = profile["usuario"]
+    banner_alt = f'{profile["nome"]}, {profile["cargo"]}'
     lines = [
         "<!-- Gerado por scripts/gerar_perfil.py a partir de config/perfil.json. -->",
-        img(f"{ASSETS}/cabecalho.svg", f"{name}, {title}"),
         "",
-        f'[LinkedIn]({profile["linkedin"]}) · [Currículo em PDF](docs/curriculo-hadyel-oliveira.pdf) · '
-        "[Projetos autorais](#projetos-autorais) · [Atividade](#atividade-no-github)",
+        row(picture(f"{ASSETS}/cabecalho.svg", f"{ASSETS}/cabecalho-mobile.svg", banner_alt)),
         "",
-        "## Sobre mim", "", profile["sobre"], "",
-        "## Experiência e competências", "", *[f"- {item}" for item in profile["atuacao"]],
+        navigation(profile, ("linkedin", "curriculo", "projetos")),
         "",
+        *section(0),
+        profile["sobre"],
+        "",
+        picture(f"{ASSETS}/atuacao.svg", f"{ASSETS}/atuacao-mobile.svg",
+                "Agentes de IA, automação B2B e engenharia de software"),
+        "",
+        *section(1),
     ]
     for role in profile["experiencia"]:
-        lines.append(f'- **{role["titulo"]}** ({role["periodo"]}). {role["resumo"]}')
-    lines += ["", "### Formação", ""]
-    lines.extend(f'- **{item["titulo"]}**. {item["detalhe"].replace(" | ", ". ")}.' for item in profile["formacao"])
-    lines += ["", "## Projetos autorais", "",
-              "O ecossistema DÔBLA reúne um ambiente de coordenação de agentes, um método de projeto e um laboratório de serviços remotos."]
-    for project in profile["projetos"]:
-        lines += ["", *project_section(project)]
-    lines += ["", "## Projetos e experiências profissionais", ""]
-    for case in profile["casos"]:
-        lines += [f'<details>\n<summary>{escape(case["titulo"])}</summary>', "",
-                  f'**Problema.** {case["problema"]}', "",
-                  f'**Solução e integrações.** {case["solucao"]}', "",
-                  f'**Minha participação.** {case["participacao"]}', "",
-                  f'**Evidência de entrega.** {case["evidencia"]}', "",
-                  "</details>", ""]
-    lines += ["## Tecnologias e ferramentas", ""]
-    for group in profile["tecnologias"]:
-        tags = " ".join(f"\x60{item}\x60" for item in group["itens"])
-        lines.append(f'- **{group["grupo"]}**. {tags}')
+        mode = " · " + role["modelo"] if role.get("modelo") else ""
+        lines += [f'**{role["titulo"]}** <sub>{role["periodo"]}{mode}</sub><br />', role["resumo"], ""]
+    lines += ["### Formação", ""]
+    lines.extend(f'- **{item["titulo"]}**. {item["detalhe"]}' for item in profile["formacao"])
+    lines += ["", "**Idiomas** · " + " · ".join(profile["idiomas"]), "", *section(2)]
     lines += [
-        "", "## Atividade no GitHub", "",
-        "Atividade dos últimos 365 dias e estatísticas dos repositórios públicos próprios. "
-        "O calendário inclui as contagens privadas agregadas quando disponibilizadas pelo GitHub.",
+        "Um ambiente para coordenar agentes, um framework para orientar projetos e um laboratório de serviços remotos.",
+        "",
     ]
+    main_project, *projects = profile["projetos"]
+    lines += [row(project_link(main_project, 880)), ""]
+    for start in range(0, len(projects), 2):
+        lines += [row(*(project_link(project, 404) for project in projects[start:start+2])), ""]
+    lines += [*section(3), "Estudos de caso anonimizados sobre soluções B2B, da definição do problema à entrega.", ""]
+    lines += cases_markdown(profile["casos"])
+    lines += section(4)
+    groups = profile["tecnologias"]
+    for start in range(0, len(groups), 2):
+        items = []
+        for group in groups[start:start+2]:
+            alt = group["grupo"] + " · " + ", ".join([*(label for _, label in group["icones"]), *group["itens"]])
+            items.append(image(f'{ASSETS}/stack-{group["id"]}.svg', alt, 404))
+        lines += [row(*items), ""]
+    lines += [
+        "**Prática de trabalho**", "",
+        *[f"- {item}" for item in profile["atuacao"]],
+        "",
+        "Em infraestrutura, tenho prática com Oracle Cloud e conhecimentos teóricos de AWS, Azure e Google Cloud.",
+        "",
+        *section(5),
+        "Atividade pública e privada agregada dos últimos 365 dias. "
+        "A distribuição de linguagens usa apenas os repositórios públicos próprios, incluindo o portfólio.",
+    ]
+    lines += ["", picture("assets/github/resumo.svg", "assets/github/resumo-mobile.svg",
+                         "Totais de contribuições e estatísticas de repositórios públicos")]
     for asset, alt in [
-        ("resumo", "Contribuições e estatísticas dos repositórios públicos"),
-        ("calendario", "Calendário com a intensidade das contribuições por dia"),
-        ("calendario-3d", "Calendário isométrico em que a altura mostra a intensidade das contribuições"),
+        ("calendario", "Contribuições por dia, em calendário"),
+        ("calendario-3d", "Calendário em 3D, com a altura de cada célula indicando intensidade"),
         ("historico", "Histórico de contribuições por mês"),
         ("linguagens", "Linguagens por volume de código nos repositórios públicos próprios"),
     ]:
-        lines += ["", img(f"assets/github/{asset}.svg", alt)]
-    url = f'https://github.com/{profile["usuario"]}'
+        lines += ["", image(f"assets/github/{asset}.svg", alt, 880)]
     lines += [
-        "", f"[Atividade no GitHub]({url}#contribution-activity) · [Repositórios públicos]({url}?tab=repositories)",
-        "", "## Contato e currículo", "",
-        f'[LinkedIn]({profile["linkedin"]}) · [Currículo em PDF](docs/curriculo-hadyel-oliveira.pdf)',
-        "",
+        "", f"[Ver atividade no GitHub](https://github.com/{slug}#contribution-activity)",
+        "", *section(6), profile["disponibilidade"], "",
+        navigation(profile, ("linkedin", "curriculo", "github")), "",
+        image(f"{ASSETS}/rodape.svg", f'{profile["nome"]} · {profile["local"]}', 880), "",
     ]
     return "\n".join(lines)
+
+
+def overview(compact):
+    cards = [
+        ("agent", "Agentes de IA", "RAG, memória e supervisão", "violeta"),
+        ("route", "Automação B2B", "CRM, APIs e eventos", "ciano"),
+        ("github", "Software e dados", "Arquitetura, testes e sustentação", "menta"),
+    ]
+    width, height = (458, 224) if compact else (880, 104)
+    body = surface(width, height, THEME["ciano"])
+    for index, (glyph, title, subtitle, key) in enumerate(cards):
+        x, y = (22, 16 + index * 66) if compact else (22 + index * 286, 23)
+        accent = THEME[key]
+        body += (
+            f'<rect x="{x}" y="{y+7}" width="38" height="38" rx="9" fill="{accent}" fill-opacity=".13"/>'
+            + icon(glyph, x+9, y+16, accent, 20)
+            + text(x+51, y+22, title, 20, weight=740)
+            + text(x+51, y+43, subtitle, 14, THEME["suave"])
+        )
+    return svg("Agentes de IA, automação B2B e software", height, body, width)
+
+
+def build(profile):
+    files = {
+        "README.md": profile_markdown(profile),
+        DOBLA: ecosystem_page(profile),
+        f"{ASSETS}/cabecalho.svg": hero(profile),
+        f"{ASSETS}/cabecalho-mobile.svg": hero(profile, compact=True),
+        f"{ASSETS}/atuacao.svg": overview(False),
+        f"{ASSETS}/atuacao-mobile.svg": overview(True),
+        f"{ASSETS}/rodape.svg": footer(profile),
+    }
+    for index, (slug, label, accent) in enumerate(SECTIONS, 1):
+        files[f"{ASSETS}/secao-{slug}.svg"] = section_title(label, index, THEME[accent])
+    for slug, (label, glyph, width, primary) in BUTTONS.items():
+        files[f"{ASSETS}/botao-{slug}.svg"] = button(label, glyph, width, primary)
+    for index, project in enumerate(profile["projetos"]):
+        files[f'{ASSETS}/{project["id"]}.svg'] = project_card(project, wide=index == 0)
+        if index == 0:
+            files[f'{ASSETS}/{project["id"]}-mobile.svg'] = project_card(project)
+    for group in profile["tecnologias"]:
+        files[f'{ASSETS}/stack-{group["id"]}.svg'] = skill_card(group)
+    return files
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Verifica se os arquivos gerados estão atualizados.")
     args = parser.parse_args()
-    profile = config("perfil")
-    write_text(f"{ASSETS}/cabecalho.svg", banner(profile), args.check)
-    for project in profile["projetos"]:
-        write_text(f'{ASSETS}/{project["id"]}.svg', project_card(project), args.check)
-    write_text("README.md", profile_markdown(profile), args.check)
+    for file, content in build(config("perfil")).items():
+        write_text(file, content, args.check)
 
 
 if __name__ == "__main__":

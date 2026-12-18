@@ -1,97 +1,95 @@
 # Manual do GitHub Profissional
 
-O GitHub renderiza o README da branch padrão do repositório público [Had-Yel/Had-Yel](https://github.com/Had-Yel/Had-Yel) no perfil [Had-Yel](https://github.com/Had-Yel). O README usa Markdown para o conteúdo e SVGs versionados para a apresentação visual. As imagens usam referências relativas, de modo que o mesmo arquivo funciona na página do perfil e no repositório. [Documentação do README de perfil](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme)
+O perfil público [Had-Yel](https://github.com/Had-Yel) mostra o README da branch `main` de [Had-Yel/Had-Yel](https://github.com/Had-Yel/Had-Yel). O conteúdo fica em Markdown e JSON. Os recursos gráficos são SVGs versionados e o currículo para download é o PDF que o titular aprovou para o perfil.
 
-## Onde editar
+## Estrutura
 
-| Caminho | Conteúdo |
+| Caminho | O que editar |
 | --- | --- |
-| [config/perfil.json](config/perfil.json) | Dados públicos do perfil, projetos, casos, competências e currículo |
-| [config/tema.json](config/tema.json) | Paleta, contraste dos textos e escala do calendário |
-| [scripts/gerar_perfil.py](scripts/gerar_perfil.py) | Gera o README, o cabeçalho e os cartões dos projetos |
-| [scripts/gerar_curriculo.py](scripts/gerar_curriculo.py) | Gera o currículo público em PDF |
-| [scripts/github_dados.py](scripts/github_dados.py) | Consulta e valida os dados de atividade, repositórios e linguagens |
-| [scripts/atualizar_metricas.py](scripts/atualizar_metricas.py) | Converte os dados em gráficos SVG |
-| [assets/perfil/](assets/perfil/) e [assets/github/](assets/github/) | Arquivos visuais gerados |
-| [.github/workflows/atualizar-perfil.yml](.github/workflows/atualizar-perfil.yml) | Gatilhos, testes e publicação automática |
+| [config/perfil.json](config/perfil.json) | Trajetória, cursos, projetos, casos, tecnologias, contatos e disponibilidade |
+| [config/tema.json](config/tema.json) | Paleta, superfícies, contraste e escala de cores do calendário |
+| [config/icones.json](config/icones.json) | Traçados dos ícones de tecnologias empacotados localmente |
+| [scripts/gerar_perfil.py](scripts/gerar_perfil.py) | Navegação, conteúdo, links e geração do README e da página do DÔBLA |
+| [scripts/componentes.py](scripts/componentes.py) | Banner, seções, botões, cartões, ícones e rodapé |
+| [scripts/visual.py](scripts/visual.py) | Funções compartilhadas para SVG e arquivos |
+| [scripts/github_dados.py](scripts/github_dados.py) | Coleta de atividade, repositórios e linguagens |
+| [scripts/atualizar_metricas.py](scripts/atualizar_metricas.py) | Gráficos de atividade em SVG |
+| [assets/perfil/](assets/perfil/) e [assets/github/](assets/github/) | Recursos gráficos gerados |
+| [docs/](docs/) | Página pública de visão geral do DÔBLA e currículo em PDF |
+| [.github/workflows/atualizar-perfil.yml](.github/workflows/atualizar-perfil.yml) | Validação e atualização automática das métricas |
 
-O layout combina cartões escuros, realces violeta e ciano e uma vista isométrica do calendário. A identidade visual foi inspirada no portfólio de Pedro Dutra. O desenho vetorial e a implementação foram produzidos para este perfil. [Referência visual](https://github.com/dutrapedro06/dutrapedro06)
+O gerador editorial e o de métricas usam Python 3.12+ e a biblioteca padrão. Os pictogramas da navegação e dos projetos foram desenhados para o perfil. Os 12 símbolos de tecnologia em `config/icones.json` foram extraídos do pacote Simple Icons 16.41.0 (CC0 1.0). Os símbolos de marcas identificam suas tecnologias. [Simple Icons v16.41.0](https://github.com/simple-icons/simple-icons/tree/16.41.0)
 
-A animação do cabeçalho roda algumas vezes e respeita a preferência do sistema por movimento reduzido. As descrições e listas principais continuam legíveis como Markdown no celular.
+## Composição e compatibilidade
 
-## Atualizar projetos, casos e tecnologias
+A referência de Pedro Dutra combina um banner animado com elementos de terminal, botões de serviço externo, títulos numerados, cartões em pares e calendários dinâmicos. A reformulação usa essa lógica de leitura com uma identidade própria, usando um diagrama do processo de trabalho, componentes vetoriais locais e botões e cartões ligados por links HTML do GitHub. [Perfil de referência](https://github.com/dutrapedro06/dutrapedro06/tree/8dd9dad2b2e4f6333f7096e559fef42262d624b9)
 
-Em `config/perfil.json`, acrescente a entrada abaixo à lista `projetos`, separando os objetos com vírgula. Use um identificador único com letras minúsculas e hífens. Os temas disponíveis são `rede`, `camadas` e `infra`. Os acentos disponíveis são `violeta`, `ciano` e `lilas`. Use `link` quando houver uma página pública autorizada.
+- Os SVGs abaixo de 600 px são servidos por `<picture>` para o banner, resumo profissional, cartão principal do DÔBLA e cartão de atividade. Os cartões menores usam largura fixa com limite de 100% imposto pelo GitHub e passam para uma coluna quando a dupla não cabe.
+- Os efeitos de entrada, varredura e crescimento dos gráficos usam CSS interno dos SVGs. Os efeitos são finitos e respeitam a preferência de movimento reduzido. Todos os componentes têm uma pose estática legível.
+- A interação ocorre nos links e nas seções expansíveis nativas do GitHub. Recursos que precisariam de JavaScript dentro de imagens, como menus, cliques nas células do calendário ou tooltips personalizados embutidos no README, ficam representados por imagens e links para a atividade nativa. [SVG usado como imagem](https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image) · [Seções expansíveis no GitHub](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-collapsed-sections)
+
+## Atualizar conteúdo
+
+Em `config/perfil.json`, use `experiencia`, `formacao` e `idiomas` para atualizar a trajetória. Em `casos`, copie um item e preencha `titulo`, `problema`, `solucao` e `participacao`. Inclua `evidencia` quando houver registro autorizado para divulgação.
+
+Para acrescentar um projeto, adicione um objeto à lista `projetos`. O primeiro recebe o cartão de destaque. Os seguintes são dispostos em pares quando há espaço. Use identificadores únicos e os temas `rede`, `camadas` ou `infra`. Um `link` opcional abre a página pública do projeto. Na sua ausência, o cartão abre a descrição pública em `docs/ecossistema-dobla.md`.
 
 ```json
 {
   "id": "novo-projeto",
-  "nome": "Nome público do projeto",
+  "nome": "Novo projeto",
   "chamada": "Função em uma linha",
   "acento": "ciano",
   "tema": "rede",
-  "etapa": "Protótipo",
-  "resumo": "Explique o problema, a solução e o estágio real em duas frases.",
+  "etapa": "Privado · Protótipo",
+  "resumo": "Descreva a função do projeto e sua maturidade.",
   "tecnologias": ["Python", "FastAPI"]
 }
 ```
 
-- Para atualizar a trajetória, edite as listas `experiencia`, `atuacao` e `formacao`. Registre o período conforme a documentação profissional.
-- Para adicionar um estudo de caso, copie um item de `casos` e preencha `titulo`, `problema`, `solucao`, `participacao` e `evidencia`. Prefira evidências de implementação, validação ou entrega quando não houver indicadores com divulgação autorizada.
-- Para adicionar uma tecnologia, acrescente seu nome a `itens` no grupo correspondente. Para um novo grupo, use a estrutura `{"grupo": "Nome do grupo", "itens": ["Ferramenta"]}`.
-- Para alterar a identidade visual, edite as cores hexadecimais em `config/tema.json`. A lista `calor` usa cinco cores, da célula sem atividade ao nível mais intenso.
-- Para atualizar o currículo, ajuste os campos públicos no JSON e execute o gerador do PDF. Confira a página exportada, principalmente após ampliar os textos ou acrescentar experiências.
+Para alterar uma categoria em `tecnologias`, edite `itens` ou substitua um par `[identificador, rótulo]` em `icones`. Mantenha até quatro ícones gráficos em cada cartão. O identificador aponta para um traçado em `config/icones.json` ou um pictograma local de `scripts/componentes.py`. A paleta vem de `config/tema.json`. A lista `calor` contém cinco cores, da célula sem atividade ao nível mais alto.
 
-Revise as informações antes de enviá-las ao repositório. Use uma redação aprovada para divulgação, com descrições de arquitetura em nível geral. Exclua nomes e marcas de clientes, datas que permitam reidentificação, códigos, caminhos internos, credenciais, dados pessoais e métricas comerciais.
+Para atualizar o currículo, substitua `docs/curriculo-hadyel-oliveira.pdf` pelo arquivo aprovado e sincronize os fatos relevantes no JSON. O gerador usa o caminho estável do PDF. Revise também o conteúdo embutido e os contatos do novo arquivo. O repositório é público.
 
-## Gerar localmente
+Antes de publicar, confira a autorização do conteúdo. Os estudos de caso do README usam descrições anonimizadas e evidências de implementação, validação ou entrega. Exclua informações de clientes, credenciais, nomes de repositórios privados, detalhes internos e resultados sem comprovação.
 
-Na raiz da pasta **GitHub Profissional**, use Python 3.12 ou superior. No Windows com o lançador do Python, pode usar `py -3.12` em lugar de `python`. Somente o gerador de PDF requer o ReportLab.
+## Gerar e publicar
+
+Após sincronizar a cópia local com `git pull --ff-only`, rode estes comandos na pasta **GitHub Profissional**. No Windows, `py -3.12` também pode ser usado em lugar de `python`.
 
 ```powershell
 python scripts/gerar_perfil.py
 python scripts/gerar_perfil.py --check
 python -m unittest discover -s tests
 python scripts/atualizar_metricas.py
-
-python -m pip install "reportlab>=4.4,<5"
-python scripts/gerar_curriculo.py
 ```
 
-Abra o README e o PDF para conferir a nova versão. O modo `--check` compara os arquivos editoriais com o que o JSON gera. Ao apagar ou renomear um projeto, remova manualmente o SVG antigo da pasta `assets/perfil/`.
-
-## Como as métricas são calculadas
-
-- O total histórico soma as contagens diárias desde a criação da conta, sem sobrepor os períodos. O calendário e o histórico mensal cobrem a janela móvel de 365 dias em UTC. Os meses das extremidades podem estar incompletos.
-- O calendário em 3D usa os mesmos números do 2D. A altura segue uma escala logarítmica para manter picos grandes legíveis. As barras mensais exibem contagens.
-- A página pública do GitHub fornece a contagem anônima por dia. Quando o token do workflow também consegue consultar a API GraphQL, o script usa sua resposta se os números diários coincidirem com os do calendário público. Uma falha na fonte obrigatória interrompe a execução antes de publicar SVGs parciais. [Referência de contribuições do GitHub](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference)
-- As contagens de repositórios, estrelas e forks recebidos vêm da API REST e abrangem repositórios públicos da conta, excluindo forks de outros autores. As linguagens usam bytes informados pelo GitHub para esses projetos, com exclusão do próprio repositório de perfil na distribuição. A consulta de linguagens é feita sem credencial e os gráficos contêm apenas agregados. [API de repositórios do GitHub](https://docs.github.com/en/rest/repos/repos)
-
-### Contagens privadas agregadas
-
-Em [seu perfil GitHub](https://github.com/Had-Yel), acesse **Contribution settings → Private contributions** para que o próprio calendário público inclua as contagens anônimas de atividade privada. O workflow passa a ler os números assim que o GitHub os disponibilizar. A opção permite a divulgação de contagens diárias agregadas e preserva a visibilidade de cada repositório. [Configuração de contribuições privadas](https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/manage-visibility-settings-for-private-contributions-and-achievements)
-
-Existe também a opção de GraphQL autenticado com o secret de repositório `PROFILE_METRICS_TOKEN`. Use-a se quiser autorizar a leitura de agregados pela conta e houver necessidade de consultar a API em vez do calendário público. Em **Settings → Secrets and variables → Actions**, configure um token clássico de curta duração com `read:user` para a conta Had-Yel. Verifique o que o GitHub disponibiliza ao token e evite conceder `repo` só para os cartões. O script valida a conta do token e solicita via GraphQL apenas datas e contagens. O GitHub define a cobertura segundo permissões, configurações de visibilidade e regras de atribuição. [Campos GraphQL de contribuições](https://docs.github.com/en/graphql/reference/users#contributionscollection)
-
-## Publicar alterações
-
-Antes de editar, sincronize a cópia com `git pull --ff-only`. Depois de ajustar os arquivos e rodar os geradores, revise o diff. Exemplo para uma atualização editorial com novo PDF.
+Revise o README, o PDF e as mudanças do Git. Ao remover um projeto, remova também os SVGs correspondentes. Use um commit com os arquivos alterados e envie para a `main`.
 
 ```powershell
 git status --short
 git diff
-git add config/perfil.json README.md assets/perfil docs/curriculo-hadyel-oliveira.pdf
+git add config README.md docs assets scripts
 git diff --cached --check
 git commit -m "Atualiza o portfólio profissional"
 git push origin main
 ```
 
-O workflow atualiza as métricas em pushes na branch `main`, diariamente às 09h23 UTC (06h23 em Brasília) e sob demanda. O bot faz commit apenas quando há alteração em `assets/github/`. A sincronização com `git pull --ff-only` traz as atualizações do bot. [Gatilhos do GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+A versão anterior à reformulação está preservada na tag `portfolio-v1` e no histórico do repositório. Para recuperar uma versão em uma branch de trabalho, use `git switch -c revisao-portfolio-v1 portfolio-v1`. [Versão anterior](https://github.com/Had-Yel/Had-Yel/tree/portfolio-v1)
 
-## Investigar falhas na automação
+## Métricas e automação
 
-1. Abra [Actions → Atualizar portfólio](https://github.com/Had-Yel/Had-Yel/actions/workflows/atualizar-perfil.yml) e selecione a execução com falha.
-2. Se falhar a verificação editorial, execute localmente `python scripts/gerar_perfil.py` e versione o README e os SVGs atualizados.
-3. Se falhar a coleta, confira a disponibilidade do GitHub, limites da API e a validade do secret opcional. Uma mudança na página de contribuições pode exigir atualizar o parser e o teste correspondente. A coleta preserva o snapshot publicado enquanto a fonte estiver incompleta.
-4. Se falhar o push por haver outro commit na `main`, confira a execução disparada pelo push mais recente. Para executar novamente, selecione **Run workflow → main**.
-5. Se o agendamento ficar desativado após inatividade prolongada do repositório público, reative o workflow na aba **Actions**.
+O total histórico agrega os calendários desde a criação da conta. A janela recente contém 365 dias em UTC, sem duplicar os dias no cálculo histórico. O calendário 3D usa os dados do calendário 2D com altura logarítmica. O painel mensal inclui os meses parciais nas extremidades.
+
+A API REST limita a contagem aos repositórios públicos próprios, excluindo cópias em fork. As linguagens estão em bytes de código dos repositórios públicos, incluindo os scripts deste perfil. A consulta de linguagens é anônima. A distribuição pode mostrar uma única linguagem quando só ela estiver registrada pelo GitHub. [API de repositórios](https://docs.github.com/en/rest/repos/repos)
+
+Para os agregados do perfil, a coleta usa o calendário público, inclusive as contagens privadas anonimizadas quando habilitadas em **Contribution settings → Private contributions**. Com o token padrão do workflow, a saída GraphQL só substitui o calendário público se os números diários coincidirem. O secret opcional `PROFILE_METRICS_TOKEN` permite usar o GraphQL diretamente com autorização da conta e escopo `read:user`. A coleta solicita datas e contagens, valida a conta e interrompe a publicação quando os dados estão incompletos. [Visibilidade de contribuições](https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/manage-visibility-settings-for-private-contributions-and-achievements) · [Campos GraphQL](https://docs.github.com/en/graphql/reference/users#contributionscollection)
+
+O workflow roda em pushes na `main`, diariamente às 09h23 UTC (06h23 em Brasília) e sob demanda. O bot faz commit apenas quando os SVGs de métricas mudam. O GitHub pode atrasar a execução programada e suspender o agendamento depois de inatividade em repositórios públicos. [Gatilhos do GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+
+### Diagnosticar falhas
+
+1. Abra [Atualizar portfólio](https://github.com/Had-Yel/Had-Yel/actions/workflows/atualizar-perfil.yml) e selecione a execução com falha.
+2. Se a verificação editorial falhar, execute `python scripts/gerar_perfil.py` e versione as alterações.
+3. Em falhas de coleta, confira disponibilidade do GitHub, limites da API e validade do secret opcional. Alterações na página pública do calendário podem exigir revisão do parser.
+4. Se outro commit avançar a branch durante a publicação das métricas, confira a execução do push mais recente ou use **Run workflow → main**.

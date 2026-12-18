@@ -1,17 +1,20 @@
 {
-  "fundo": "#0b0c15",
-  "painel": "#121321",
-  "borda": "#34304b",
-  "texto": "#f0edf9",
-  "suave": "#adaac5",
-  "violeta": "#a88bff",
-  "ciano": "#40d6e9",
-  "lilas": "#d59bff",
+  "fundo": "#0c0e1a",
+  "painel": "#151727",
+  "borda": "#383653",
+  "texto": "#faf7ff",
+  "suave": "#c2bfd7",
+  "violeta": "#b99cff",
+  "ciano": "#5ae0ef",
+  "lilas": "#e2a5ff",
+  "menta": "#86efbd",
+  "violetaProfundo": "#251d45",
+  "cianoProfundo": "#112938",
   "calor": [
-    "#202034",
-    "#443878",
-    "#6f52bd",
-    "#a984fc",
-    "#55dbe8"
+    "#272840",
+    "#4b3b81",
+    "#7959c7",
+    "#ad88fa",
+    "#64e0ed"
   ]
 }

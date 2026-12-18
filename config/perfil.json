@@ -8,48 +8,53 @@
     "Desenvolvimento de software"
   ],
   "linkedin": "https://www.linkedin.com/in/hadyel-oliveira-6a3048232",
-  "sobre": "Desenvolvo soluções de IA e automação para operações B2B. Traduzo necessidades de negócio em fluxos, integrações e critérios de aceite, acompanho a implementação e investigo falhas depois da entrega.",
+  "sobre": "Atuo como PJ no desenvolvimento de soluções B2B. Projeto agentes de IA, automações e integrações que conectam a operação a sistemas de atendimento, CRM e dados. Do levantamento dos requisitos à sustentação, trabalho com critérios de aceite, testes e revisão humana.",
   "atuacao": [
-    "Projeto agentes com LLMs, recuperação de conhecimento (RAG), chamadas de ferramentas e encaminhamento para atendimento humano.",
-    "Orquestro fluxos que conectam CRM, mensageria, agendas, pagamentos e bancos de dados por APIs REST e webhooks.",
-    "Participo da implementação, revisão técnica, testes e sustentação, com atenção à persistência de dados, duplicidade de eventos e continuidade dos processos."
+    "Defino escopo, arquitetura e critérios de aceite a partir de necessidades de clientes B2B.",
+    "Desenvolvo agentes com LLMs, RAG, memória e ferramentas externas, com encaminhamento para atendimento humano.",
+    "Aplico autenticação, controles de acesso e gestão de credenciais. Documento integrações, investigo falhas e acompanho a sustentação após a entrega."
   ],
   "experiencia": [
     {
       "titulo": "Arquiteto de Soluções de IA",
       "periodo": "Fev. 2026 – atual",
-      "resumo": "Levantamento de requisitos B2B, desenho de fluxos e integrações, implementação colaborativa, validação e sustentação de soluções com IA."
+      "modelo": "PJ · B2B · Remoto",
+      "resumo": "Desenvolvimento e sustentação de agentes, automações e integrações. Levantamento técnico, arquitetura, implementação, testes e validação."
     },
     {
-      "titulo": "Gestão de Operações e Sistemas",
+      "titulo": "Gestor de Operações e Sistemas",
       "periodo": "Jul. 2024 – jun. 2025",
-      "resumo": "Implantação de CRM em Notion, organização de cadastros e acompanhamento comercial, melhoria de controles e suporte técnico-operacional."
+      "resumo": "Implantação de CRM no Notion, organização do acompanhamento comercial, estruturação de controles financeiros e suporte técnico-operacional."
     },
     {
       "titulo": "Auxiliar Técnico",
       "periodo": "Mar. 2023 – nov. 2024",
-      "resumo": "Diagnóstico e manutenção preventiva e corretiva de equipamentos eletromecânicos, com registro e acompanhamento de ordens de serviço."
+      "resumo": "Diagnóstico e manutenção de equipamentos eletromecânicos, investigação de falhas e registro de ordens de serviço."
     }
   ],
   "formacao": [
     {
-      "titulo": "Graduação em Defesa Cibernética",
-      "detalhe": "Estácio | Em andamento desde 2025"
+      "titulo": "Defesa Cibernética",
+      "detalhe": "Estácio. Graduação em andamento desde julho de 2025, com previsão de conclusão em dezembro de 2027."
     },
     {
       "titulo": "Técnico em Eletrotécnica",
-      "detalhe": "Instituto Federal do Rio Grande do Sul | Concluído em 2022"
+      "detalhe": "Instituto Federal do Rio Grande do Sul. Concluído em 2022."
+    },
+    {
+      "titulo": "Segurança Ofensiva e Pentest",
+      "detalhe": "TDI — Especializações Técnicas de Invasão. Curso concluído."
     }
   ],
   "projetos": [
     {
       "id": "dobla-dev",
       "nome": "DÔBLA.dev",
-      "chamada": "Operação e supervisão de agentes",
+      "chamada": "Ambiente de coordenação de agentes",
       "acento": "violeta",
       "tema": "rede",
-      "etapa": "Aplicação em evolução",
-      "resumo": "Ambiente web para organizar projetos, tarefas e agentes especializados. Reúne contexto, ferramentas, acompanhamento de execuções e pontos de revisão humana.",
+      "etapa": "Privado · Em desenvolvimento",
+      "resumo": "Organiza projetos, tarefas e agentes especializados em um ambiente web com acompanhamento de execuções e pontos de revisão humana.",
       "tecnologias": [
         "Next.js",
         "React",
@@ -61,32 +66,34 @@
     {
       "id": "dobla-forge",
       "nome": "DÔBLA Forge",
-      "chamada": "Método para projetos com agentes",
+      "chamada": "Governança e engenharia",
       "acento": "ciano",
       "tema": "camadas",
-      "etapa": "Framework documental",
-      "resumo": "Framework adaptativo para definir responsabilidades, contratos, permissões e critérios de aceite em projetos de software e automação. A V1 orienta o DÔBLA.dev. A V0 está disponível publicamente.",
+      "etapa": "V0 pública",
+      "resumo": "Framework documental para definir contratos, permissões e critérios de aceite. A V1 orienta o DÔBLA.dev.",
       "tecnologias": [
         "Markdown",
         "Especificações",
-        "Rastreabilidade"
+        "Contratos"
       ],
       "link": "https://github.com/Had-Yel/dobla-forge-v0"
     },
     {
       "id": "dobla-cloud",
       "nome": "DÔBLA Cloud",
-      "chamada": "Laboratório de serviços remotos",
+      "chamada": "Infraestrutura experimental",
       "acento": "lilas",
       "tema": "infra",
-      "etapa": "Laboratório",
-      "resumo": "Ambiente de experimentação para hospedar serviços usados por agentes. Explora execução remota, publicação de APIs e integração com aplicações do ecossistema.",
+      "etapa": "Privado · Laboratório",
+      "resumo": "Laboratório de serviços remotos para agentes, com experimentos de hospedagem, publicação de APIs e integração entre ambientes.",
       "tecnologias": [
         "Linux",
         "Python",
         "FastAPI",
         "Docker",
-        "Nginx"
+        "Nginx",
+        "systemd",
+        "TLS"
       ]
     }
   ],
@@ -111,56 +118,156 @@
       "solucao": "Funções de integração recebem eventos, padronizam dados em PostgreSQL e sincronizam registros com o CRM.",
       "participacao": "Desenho da integração e do tratamento de eventos, validação de dados e apoio à sustentação.",
       "evidencia": "Entrega do núcleo de consolidação documentada."
+    },
+    {
+      "titulo": "Aplicações web e sustentação",
+      "problema": "Investigar falhas em aplicações e webchats ligados a serviços externos.",
+      "solucao": "Análise dos eventos da integração, testes e correções ao longo da sustentação.",
+      "participacao": "Diagnóstico, depuração, testes e manutenção das integrações."
+    },
+    {
+      "titulo": "CRM multicanal",
+      "problema": "Organizar atendimento e cadastros em fluxos com múltiplos canais.",
+      "solucao": "Funis, automações e sincronização de contatos no CRM, com diagnóstico de registros duplicados.",
+      "participacao": "Estruturação dos fluxos e solução de inconsistências de cadastros."
+    },
+    {
+      "titulo": "Painéis operacionais e dados",
+      "problema": "Dar visibilidade a históricos operacionais e controlar quem pode acessá-los.",
+      "solucao": "Painéis conectados a dados operacionais, com históricos, perfis de acesso e rotinas de backup.",
+      "participacao": "Participação na arquitetura e manutenção dos painéis."
     }
   ],
   "tecnologias": [
     {
-      "grupo": "Automação e integrações",
+      "id": "software",
+      "grupo": "Software",
+      "acento": "violeta",
+      "icones": [
+        [
+          "python",
+          "Python"
+        ],
+        [
+          "typescript",
+          "TypeScript"
+        ],
+        [
+          "react",
+          "React"
+        ],
+        [
+          "fastapi",
+          "FastAPI"
+        ]
+      ],
       "itens": [
-        "n8n",
-        "APIs REST",
-        "Webhooks",
-        "JSON",
-        "OAuth",
-        "CRM"
-      ]
-    },
-    {
-      "grupo": "IA aplicada",
-      "itens": [
-        "Agentes com LLMs",
-        "RAG",
-        "Chamadas de ferramentas",
-        "Revisão humana"
-      ]
-    },
-    {
-      "grupo": "Software e dados",
-      "itens": [
-        "Python",
         "JavaScript",
-        "TypeScript",
         "Node.js",
         "Deno",
-        "SQL",
-        "PostgreSQL",
-        "Supabase",
-        "Git"
+        "Next.js",
+        "HTML/CSS",
+        "Git",
+        "Testes e depuração"
       ]
     },
     {
-      "grupo": "Web e infraestrutura",
+      "id": "automacao",
+      "grupo": "IA e automação",
+      "acento": "ciano",
+      "icones": [
+        [
+          "n8n",
+          "n8n"
+        ],
+        [
+          "modelcontextprotocol",
+          "MCP"
+        ],
+        [
+          "agent",
+          "LLMs"
+        ],
+        [
+          "route",
+          "RAG"
+        ]
+      ],
       "itens": [
-        "React",
-        "Next.js",
-        "FastAPI",
-        "Docker",
-        "Linux",
-        "Nginx"
+        "Agentes conversacionais",
+        "Engenharia de prompts",
+        "Chamadas de ferramentas",
+        "Google Apps Script",
+        "DataCrazy"
+      ]
+    },
+    {
+      "id": "dados",
+      "grupo": "Dados e integrações",
+      "acento": "lilas",
+      "icones": [
+        [
+          "postgresql",
+          "PostgreSQL"
+        ],
+        [
+          "supabase",
+          "Supabase"
+        ],
+        [
+          "json",
+          "JSON"
+        ],
+        [
+          "route",
+          "Webhooks"
+        ]
+      ],
+      "itens": [
+        "SQL",
+        "APIs REST",
+        "HTTP",
+        "Edge Functions",
+        "OAuth",
+        "Google APIs"
+      ]
+    },
+    {
+      "id": "seguranca",
+      "grupo": "Infraestrutura e segurança",
+      "acento": "menta",
+      "icones": [
+        [
+          "linux",
+          "Linux"
+        ],
+        [
+          "docker",
+          "Docker"
+        ],
+        [
+          "nginx",
+          "Nginx"
+        ],
+        [
+          "shield",
+          "Acesso"
+        ]
+      ],
+      "itens": [
+        "Oracle Cloud (prática)",
+        "Redes e TCP/IP",
+        "Autenticação",
+        "OWASP Top 10",
+        "LGPD"
       ]
     }
   ],
   "idiomas": [
-    "Inglês intermediário"
-  ]
+    "Inglês intermediário",
+    "Francês básico",
+    "Libras básico"
+  ],
+  "local": "Palhoça, SC",
+  "disponibilidade": "Disponível para oportunidades PJ, CLT e estágio."
 }

@@ -183,9 +183,6 @@ def repository_stats(user):
     login = quote(user, safe="")
     for repo in repos:
         slug = quote(repo["name"], safe="")
-        # A linguagem do repositório do próprio perfil enviesaria a distribuição.
-        if slug.casefold() == login.casefold():
-            continue
         try:
             languages.update(json.loads(get(f"{API}/repos/{login}/{slug}/languages")))
         except HTTPError as error:

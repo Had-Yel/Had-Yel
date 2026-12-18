@@ -1,30 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" xml:lang="pt-BR" width="880" height="240" viewBox="0 0 880 240" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="pt-BR" width="880" height="320" viewBox="0 0 880 320" role="img" aria-labelledby="title">
 <title id="title">Hadyel de Souza Oliveira | Arquiteto de Soluções de IA</title>
+<style>
+.enter {animation: enter .68s cubic-bezier(.2,.7,.25,1) backwards;}
+.later {animation-delay:.19s;}
+@keyframes enter {from{opacity:.18;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.rail {animation: rail 5s linear 3;}
+.scan {animation: scan 3.8s ease-in-out 3;}
+@keyframes rail {from{stroke-dashoffset:100}to{stroke-dashoffset:-1080}}
+@keyframes scan {from{stroke-dashoffset:20}to{stroke-dashoffset:-136}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 
 <defs>
-  <linearGradient id="bg"><stop stop-color="#0b0c15"/><stop offset="1" stop-color="#121321"/></linearGradient>
-  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
-    <circle cx="2" cy="2" r="1" fill="#a88bff" opacity=".18"/>
+  <linearGradient id="back" x2="1" y2="1">
+    <stop stop-color="#251d45"/><stop offset=".62" stop-color="#0c0e1a"/>
+    <stop offset="1" stop-color="#112938"/>
+  </linearGradient>
+  <linearGradient id="name">
+    <stop stop-color="#faf7ff"/><stop offset=".45" stop-color="#b99cff"/><stop offset="1" stop-color="#5ae0ef"/>
+  </linearGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r=".9" fill="#b99cff" opacity=".25"/>
   </pattern>
+  <clipPath id="frame"><rect x="1" y="1" width="878" height="318" rx="15"/></clipPath>
 </defs>
-<style>
-  .pulse { animation: pulse 4s ease-in-out 3; }
-  .signal { stroke-dasharray: 8 210; animation: signal 4s ease-out 3; }
-  @keyframes pulse { 0%, 100% { opacity: .45 } 46% { opacity: .95 } }
-  @keyframes signal { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -218 } }
-  @media (prefers-reduced-motion: reduce) { .pulse, .signal { animation: none } }
-</style>
-<rect x=".5" y=".5" width="879" height="239" rx="18" fill="url(#bg)" stroke="#34304b"/>
-<rect x="623" y="14" width="240" height="173" rx="18" fill="url(#dots)"/>
-<path d="M32 212H848M32 28h62" stroke="#a88bff" stroke-opacity=".4"/>
-<path class="signal" d="M32 212H848" stroke="#40d6e9" stroke-width="2"/>
-<g class="pulse" color="#a88bff" stroke="currentColor" fill="none" opacity=".68" stroke-width="1.5">
-  <path d="M646 61 726 25l85 36v89l-85 44-80-44Z"/><path d="M646 61l80 41 85-41M726 102v92M687 82V43m80 39V43M687 82l39-18 41 18v47l-41 21-39-21Zm0 47-41 21m121-21 44 21"/><circle cx="726" cy="102" r="4" fill="currentColor"/>
-</g>
-<path d="M704 101l22 11 22-11m-22 11v22M739 148l29-15" fill="none" stroke="#40d6e9" opacity=".75" stroke-width="2"/>
-<text x="32" y="65" fill="#40d6e9" font-family="Consolas, Menlo, monospace" font-size="18" font-weight="600" text-anchor="start">@Had-Yel</text>
-<text x="32" y="119" fill="#f0edf9" font-family="Segoe UI, Arial, sans-serif" font-size="47" font-weight="700" text-anchor="start">Hadyel de Souza Oliveira</text>
-<text x="34" y="157" fill="#a88bff" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="650" text-anchor="start">Arquiteto de Soluções de IA</text>
-<text x="34" y="189" fill="#adaac5" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Automação e integrações  /  IA aplicada  /  Desenvolvimento de software</text>
-
+<rect x=".5" y=".5" width="879" height="319" rx="15" fill="url(#back)" stroke="#383653"/><g clip-path="url(#frame)"><rect width="880" height="320" fill="url(#dots)" opacity=".46"/><path d="M645 0l96 0 139 139v42ZM822 0h58v58Z" fill="#b99cff" opacity=".085"/><path d="M0 295H880" fill="none" stroke="#b99cff" stroke-opacity=".13"/><path class="rail" d="M0 295H880" fill="none" stroke="#5ae0ef" stroke-width="2" stroke-dasharray="100 1120" opacity=".65"/></g><circle cx="43" cy="39" r="4" fill="#5ae0ef"/><text x="55" y="44" fill="#c2bfd7" font-family="Consolas, Menlo, monospace" font-size="15" font-weight="400" text-anchor="start">@Had-Yel  /  Palhoça, SC</text><g class="enter"><text x="39" y="112" fill="#faf7ff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="59" font-weight="800" text-anchor="start">Hadyel de Souza</text><text x="39" y="169" fill="url(#name)" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="63" font-weight="800" text-anchor="start">Oliveira</text><path d="M39 190h71m6 0h24" stroke="#b99cff" stroke-width="3" stroke-linecap="round"/><text x="39" y="226" fill="#faf7ff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">Arquiteto de Soluções de IA</text></g><text x="39" y="261" fill="#5ae0ef" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start">Software  /  IA aplicada  /  Automação  /  Integrações</text><g class="enter later"><g transform="translate(552 33)"><rect width="288" height="236" rx="13" fill="#0c0e1a" fill-opacity=".8" stroke="#383653"/><text x="18" y="28" fill="#c2bfd7" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1.25">DO REQUISITO À ENTREGA</text><path d="M41 60v136" stroke="#383653" stroke-width="2"/><path class="scan" d="M41 60v136" stroke="#5ae0ef" stroke-width="2" stroke-dasharray="20 136"/><rect x="18" y="44" width="252" height="51" rx="9" fill="#151727" stroke="#383653"/><rect x="28" y="54" width="27" height="27" rx="6" fill="#b99cff" fill-opacity=".12"/><path transform="translate(33 59) scale(0.7083333333333334)" d="M2 19V5h7l2 3h11v11Z" fill="none" stroke="#b99cff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="68" y="65" fill="#faf7ff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Entender o processo</text><text x="68" y="83" fill="#c2bfd7" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Requisitos B2B</text><rect x="18" y="106" width="252" height="51" rx="9" fill="#151727" stroke="#383653"/><rect x="28" y="116" width="27" height="27" rx="6" fill="#5ae0ef" fill-opacity=".12"/><path transform="translate(33 121) scale(0.7083333333333334)" d="M4 8h16v11H4Zm8-4v4m-4 4h.01m8-.01h.01M9 16h6" fill="none" stroke="#5ae0ef" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="68" y="127" fill="#faf7ff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Conectar agentes e APIs</text><text x="68" y="145" fill="#c2bfd7" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Software, IA e dados</text><rect x="18" y="168" width="252" height="51" rx="9" fill="#151727" stroke="#383653"/><rect x="28" y="178" width="27" height="27" rx="6" fill="#86efbd" fill-opacity=".12"/><path transform="translate(33 183) scale(0.7083333333333334)" d="m5 12 5 5 9-10" fill="none" stroke="#86efbd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="68" y="189" fill="#faf7ff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Validar e sustentar</text><text x="68" y="207" fill="#c2bfd7" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Testes e revisão humana</text></g></g>
 </svg>

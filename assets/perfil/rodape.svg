@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="pt-BR" width="880" height="112" viewBox="0 0 880 112" role="img" aria-labelledby="title">
+<title id="title">Hadyel de Souza Oliveira | Palhoça, SC</title>
+<style>
+.footer-line {animation: rail 5s linear 3;}
+@keyframes rail {from{stroke-dashoffset:90}to{stroke-dashoffset:-925}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><radialGradient id="surface" cx=".98" cy="0" r=".95"><stop stop-color="#b99cff" stop-opacity=".18"/><stop offset="1" stop-color="#b99cff" stop-opacity="0"/></radialGradient></defs><rect x=".5" y=".5" width="879" height="111" rx="15" fill="#151727" stroke="#383653"/><rect x="1" y="1" width="878" height="110" rx="15" fill="url(#surface)"/><path d="M0 81C154 79 228 54 374 79S602 112 880 80" stroke="#b99cff" stroke-opacity=".18" stroke-width="2" fill="none"/><path class="footer-line" d="M0 87C154 88 228 61 374 85S602 117 880 86" stroke="#5ae0ef" stroke-opacity=".4" stroke-width="2" stroke-dasharray="83 1080" fill="none"/><text x="29" y="46" fill="#faf7ff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="25" font-weight="750" text-anchor="start">Hadyel de Souza Oliveira</text><text x="29" y="75" fill="#c2bfd7" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" text-anchor="start">@Had-Yel  ·  Palhoça, SC</text><path transform="translate(800 30) scale(1.9583333333333333)" d="M2 8 12 2l10 6v8l-10 6-10-6Zm0 0 10 6 10-6m-10 6v8" fill="none" stroke="#5ae0ef" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

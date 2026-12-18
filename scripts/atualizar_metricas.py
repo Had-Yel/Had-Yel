@@ -14,32 +14,53 @@ CYAN, MUTED, VIOLET, HEAT = (THEME[key] for key in ("ciano", "suave", "violeta",
 MONTH = ("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
 
 
+CHART_MOTION = """
+.rise {animation:rise .66s ease-out both;}
+.day {animation:appear .53s ease-out both;}
+.prism {transform-box:fill-box;transform-origin:center bottom;animation:grow .77s cubic-bezier(.16,.75,.28,1) both;}
+.bar {transform-box:fill-box;transform-origin:left center;animation:extend .78s cubic-bezier(.16,.75,.28,1) both;}
+@keyframes rise {from{opacity:.22;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes appear {from{opacity:.23}to{opacity:1}}
+@keyframes grow {from{transform:scaleY(.12)}to{transform:scaleY(1)}}
+@keyframes extend {from{transform:scaleX(.1)}to{transform:scaleX(1)}}
+"""
+
+
 def number(value):
     return f"{value:,}".replace(",", ".")
 
 
-def summary(days, restricted, lifetime, stats):
-    height = 169
-    items = [
+def summary(days, restricted, lifetime, stats, compact=False):
+    width, height = (458, 344) if compact else (880, 188)
+    entries = [
         ("Desde a criação", lifetime),
         ("Últimos 365 dias", sum(days.values())),
         ("Repositórios públicos", stats["repos"]),
         ("Estrelas recebidas", stats["stars"]),
         ("Forks recebidos", stats["forks"]),
     ]
-    body = panel(height) + text(26, 35, "Atividade e repositórios", 23, weight=700)
-    for index, (label, value) in enumerate(items):
-        x = 26 + index * 168
+    body = panel(height, width) + text(24, 36, "Atividade e repositórios", 24, weight=750)
+    for index, (label, value) in enumerate(entries):
+        if compact:
+            x = 24 + 221*(index % 2)
+            y = 83 + 71*(index // 2)
+        else:
+            x, y = 24 + 168*index, 94
         accent = CYAN if index < 2 else VIOLET
-        body += text(x, 87, number(value), 33, accent, weight=700, mono=True)
-        body += text(x, 113, label, 15, MUTED)
+        body += (
+            f'<g class="rise" style="animation-delay:{index * .09:.2f}s">'
+            + text(x, y, number(value), 34, accent, weight=750, mono=True)
+            + text(x, y+25, label, 15, MUTED)
+            + '</g>'
+        )
     start, end = next(iter(days)), next(reversed(days))
     span = f'{start:%d/%m/%Y} a {end:%d/%m/%Y}'
-    detail = f"365 dias: {span}"
+    baseline = height - 54
+    body += f'<path d="M24 {baseline-12}H{width-24}" stroke="{THEME["borda"]}"/>'
+    body += text(24, baseline+7, f"365 dias: {span}", 14, MUTED)
     if restricted:
-        detail += f"  |  Contribuições restritas identificadas pelo GitHub: {number(restricted)}"
-    body += text(26, 147, detail, 14, MUTED)
-    return svg("Atividade e repositórios", height, body)
+        body += text(24, baseline+28, f"Contribuições privadas agregadas: {number(restricted)}", 14, MUTED)
+    return svg("Atividade e repositórios", height, body, width, CHART_MOTION)
 
 
 def grid(days):
@@ -73,13 +94,13 @@ def calendar(days):
             body += text(x, 62, MONTH[day.month - 1], 12, MUTED, mono=True)
             last_label = week
         color = HEAT[color_level(count, peak)]
-        body += f'<rect x="{x}" y="{y}" width="12" height="12" rx="2" fill="{color}"><title>{day_label(day, count)}</title></rect>'
+        body += f'<rect class="day" style="animation-delay:{week * .017:.3f}s" x="{x}" y="{y}" width="12" height="12" rx="2" fill="{color}"><title>{day_label(day, count)}</title></rect>'
     body += text(26, 202, "Intensidade diária", 14, MUTED)
     body += text(686, 202, "Menos", 13, MUTED)
     for index, color in enumerate(HEAT):
         body += f'<rect x="{730 + 14 * index}" y="191" width="11" height="11" rx="2" fill="{color}"/>'
     body += text(807, 202, "Mais", 13, MUTED)
-    return svg("Calendário dos últimos 365 dias", height, body)
+    return svg("Calendário dos últimos 365 dias", height, body, css=CHART_MOTION)
 
 
 def darken(color, factor):
@@ -101,13 +122,16 @@ def isometric_calendar(days):
         points = " ".join(f"{a:.1f},{b:.1f}" for a, b in top)
         color = HEAT[color_level(count, peak)]
         if count:
+            body += f'<g class="prism" style="animation-delay:{week * .018 + row * .035:.3f}s">'
             for left, right, shade in [(1, 2, .55), (2, 3, .74)]:
                 a, b = top[left]
                 c, d = top[right]
                 face = f"{a:.1f},{b:.1f} {c:.1f},{d:.1f} {c:.1f},{d+z:.1f} {a:.1f},{b+z:.1f}"
                 body += f'<polygon points="{face}" fill="{darken(color, shade)}"/>'
         body += f'<polygon points="{points}" fill="{color}"><title>{day_label(day, count)}</title></polygon>'
-    return svg("Vista isométrica dos últimos 365 dias", height, body)
+        if count:
+            body += "</g>"
+    return svg("Vista isométrica dos últimos 365 dias", height, body, css=CHART_MOTION)
 
 
 def history(days):
@@ -126,10 +150,10 @@ def history(days):
         label = f"{MONTH[month-1]}/{year % 100:02d}"
         if bar:
             accent = CYAN if index == len(monthly) - 1 else VIOLET
-            body += f'<rect x="{x - 17:.1f}" y="{189 - bar:.1f}" width="34" height="{bar:.1f}" rx="3" fill="{accent}"/>'
+            body += f'<rect class="prism" style="animation-delay:{index * .055:.3f}s" x="{x - 17:.1f}" y="{189 - bar:.1f}" width="34" height="{bar:.1f}" rx="3" fill="{accent}"/>'
         body += text(round(x), round(181 - bar), number(count), 13, MUTED, mono=True, anchor="middle")
         body += text(round(x), 211, label, 12, MUTED, mono=True, anchor="middle")
-    return svg("Contribuições por mês", height, body)
+    return svg("Contribuições por mês", height, body, css=CHART_MOTION)
 
 
 def languages(stats):
@@ -150,9 +174,9 @@ def languages(stats):
             percent = f"{proportion:.1%}".replace(".", ",")
             body += text(26, y + 11, language, 15, weight=600)
             body += f'<rect x="210" y="{y}" width="550" height="13" rx="4" fill="{HEAT[0]}"/>'
-            body += f'<rect x="210" y="{y}" width="{550 * proportion:.2f}" height="13" rx="4" fill="{VIOLET}"/>'
+            body += f'<rect class="bar" style="animation-delay:{index * .075:.3f}s" x="210" y="{y}" width="{550 * proportion:.2f}" height="13" rx="4" fill="{VIOLET}"/>'
             body += text(854, y + 11, percent, 14, MUTED, mono=True, anchor="end")
-    return svg("Distribuição de linguagens", height, body)
+    return svg("Distribuição de linguagens", height, body, css=CHART_MOTION)
 
 
 def main():
@@ -167,6 +191,7 @@ def main():
         raise SystemExit(f"Coleta abortada: {type(error).__name__}. Confira as fontes no manual.") from None
     assets = {
         "resumo": summary(days, restricted, lifetime, stats),
+        "resumo-mobile": summary(days, restricted, lifetime, stats, compact=True),
         "calendario": calendar(days),
         "calendario-3d": isometric_calendar(days),
         "historico": history(days),

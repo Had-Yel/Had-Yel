@@ -1,61 +1,67 @@
 <!-- Gerado por scripts/gerar_perfil.py a partir de config/perfil.json. -->
-<img src="assets/perfil/cabecalho.svg" width="880" alt="Hadyel de Souza Oliveira, Arquiteto de Soluções de IA" />
 
-[LinkedIn](https://www.linkedin.com/in/hadyel-oliveira-6a3048232) · [Currículo em PDF](docs/curriculo-hadyel-oliveira.pdf) · [Projetos autorais](#projetos-autorais) · [Atividade](#atividade-no-github)
+<p align="center">
+<picture><source media="(max-width: 600px)" srcset="assets/perfil/cabecalho-mobile.svg" /><img src="assets/perfil/cabecalho.svg" width="880" alt="Hadyel de Souza Oliveira, Arquiteto de Soluções de IA" /></picture>
+</p>
 
-## Sobre mim
+<p align="center">
+<a href="https://www.linkedin.com/in/hadyel-oliveira-6a3048232"><img src="assets/perfil/botao-linkedin.svg" width="129" alt="LinkedIn" /></a>
+<a href="docs/curriculo-hadyel-oliveira.pdf"><img src="assets/perfil/botao-curriculo.svg" width="197" alt="Currículo em PDF" /></a>
+<a href="#projetos-autorais"><img src="assets/perfil/botao-projetos.svg" width="129" alt="Projetos" /></a>
+</p>
 
-Desenvolvo soluções de IA e automação para operações B2B. Traduzo necessidades de negócio em fluxos, integrações e critérios de aceite, acompanho a implementação e investigo falhas depois da entrega.
+<a name="sobre-mim"></a>
 
-## Experiência e competências
+## <img src="assets/perfil/secao-sobre-mim.svg" width="480" alt="Sobre mim" />
 
-- Projeto agentes com LLMs, recuperação de conhecimento (RAG), chamadas de ferramentas e encaminhamento para atendimento humano.
-- Orquestro fluxos que conectam CRM, mensageria, agendas, pagamentos e bancos de dados por APIs REST e webhooks.
-- Participo da implementação, revisão técnica, testes e sustentação, com atenção à persistência de dados, duplicidade de eventos e continuidade dos processos.
+Atuo como PJ no desenvolvimento de soluções B2B. Projeto agentes de IA, automações e integrações que conectam a operação a sistemas de atendimento, CRM e dados. Do levantamento dos requisitos à sustentação, trabalho com critérios de aceite, testes e revisão humana.
 
-- **Arquiteto de Soluções de IA** (Fev. 2026 – atual). Levantamento de requisitos B2B, desenho de fluxos e integrações, implementação colaborativa, validação e sustentação de soluções com IA.
-- **Gestão de Operações e Sistemas** (Jul. 2024 – jun. 2025). Implantação de CRM em Notion, organização de cadastros e acompanhamento comercial, melhoria de controles e suporte técnico-operacional.
-- **Auxiliar Técnico** (Mar. 2023 – nov. 2024). Diagnóstico e manutenção preventiva e corretiva de equipamentos eletromecânicos, com registro e acompanhamento de ordens de serviço.
+<picture><source media="(max-width: 600px)" srcset="assets/perfil/atuacao-mobile.svg" /><img src="assets/perfil/atuacao.svg" width="880" alt="Agentes de IA, automação B2B e engenharia de software" /></picture>
+
+<a name="experiencia"></a>
+
+## <img src="assets/perfil/secao-experiencia.svg" width="480" alt="Experiência e formação" />
+
+**Arquiteto de Soluções de IA** <sub>Fev. 2026 – atual · PJ · B2B · Remoto</sub><br />
+Desenvolvimento e sustentação de agentes, automações e integrações. Levantamento técnico, arquitetura, implementação, testes e validação.
+
+**Gestor de Operações e Sistemas** <sub>Jul. 2024 – jun. 2025</sub><br />
+Implantação de CRM no Notion, organização do acompanhamento comercial, estruturação de controles financeiros e suporte técnico-operacional.
+
+**Auxiliar Técnico** <sub>Mar. 2023 – nov. 2024</sub><br />
+Diagnóstico e manutenção de equipamentos eletromecânicos, investigação de falhas e registro de ordens de serviço.
 
 ### Formação
 
-- **Graduação em Defesa Cibernética**. Estácio. Em andamento desde 2025.
+- **Defesa Cibernética**. Estácio. Graduação em andamento desde julho de 2025, com previsão de conclusão em dezembro de 2027.
 - **Técnico em Eletrotécnica**. Instituto Federal do Rio Grande do Sul. Concluído em 2022.
+- **Segurança Ofensiva e Pentest**. TDI — Especializações Técnicas de Invasão. Curso concluído.
 
-## Projetos autorais
+**Idiomas** · Inglês intermediário · Francês básico · Libras básico
 
-O ecossistema DÔBLA reúne um ambiente de coordenação de agentes, um método de projeto e um laboratório de serviços remotos.
+<a name="projetos-autorais"></a>
 
-### DÔBLA.dev
+## <img src="assets/perfil/secao-projetos-autorais.svg" width="480" alt="Ecossistema DÔBLA" />
 
-<img src="assets/perfil/dobla-dev.svg" width="880" alt="Operação e supervisão de agentes" />
+Um ambiente para coordenar agentes, um framework para orientar projetos e um laboratório de serviços remotos.
 
-Ambiente web para organizar projetos, tarefas e agentes especializados. Reúne contexto, ferramentas, acompanhamento de execuções e pontos de revisão humana.
+<p align="center">
+<a href="docs/ecossistema-dobla.md#dobla-dev"><picture><source media="(max-width: 600px)" srcset="assets/perfil/dobla-dev-mobile.svg" /><img src="assets/perfil/dobla-dev.svg" width="880" alt="DÔBLA.dev · Privado · Em desenvolvimento. Organiza projetos, tarefas e agentes especializados em um ambiente web com acompanhamento de execuções e pontos de revisão humana." /></picture></a>
+</p>
 
-**Tecnologias e práticas**  Next.js, React, TypeScript, Node.js, WebSocket
+<p align="center">
+<a href="https://github.com/Had-Yel/dobla-forge-v0"><img src="assets/perfil/dobla-forge.svg" width="404" alt="DÔBLA Forge · V0 pública. Framework documental para definir contratos, permissões e critérios de aceite. A V1 orienta o DÔBLA.dev." /></a>
+<a href="docs/ecossistema-dobla.md#dobla-cloud"><img src="assets/perfil/dobla-cloud.svg" width="404" alt="DÔBLA Cloud · Privado · Laboratório. Laboratório de serviços remotos para agentes, com experimentos de hospedagem, publicação de APIs e integração entre ambientes." /></a>
+</p>
 
-### DÔBLA Forge
+<a name="casos-profissionais"></a>
 
-<img src="assets/perfil/dobla-forge.svg" width="880" alt="Método para projetos com agentes" />
+## <img src="assets/perfil/secao-casos-profissionais.svg" width="480" alt="Projetos profissionais" />
 
-Framework adaptativo para definir responsabilidades, contratos, permissões e critérios de aceite em projetos de software e automação. A V1 orienta o DÔBLA.dev. A V0 está disponível publicamente.
-
-**Tecnologias e práticas**  Markdown, Especificações, Rastreabilidade
-
-[Ver a versão pública](https://github.com/Had-Yel/dobla-forge-v0)
-
-### DÔBLA Cloud
-
-<img src="assets/perfil/dobla-cloud.svg" width="880" alt="Laboratório de serviços remotos" />
-
-Ambiente de experimentação para hospedar serviços usados por agentes. Explora execução remota, publicação de APIs e integração com aplicações do ecossistema.
-
-**Tecnologias e práticas**  Linux, Python, FastAPI, Docker, Nginx
-
-## Projetos e experiências profissionais
+Estudos de caso anonimizados sobre soluções B2B, da definição do problema à entrega.
 
 <details>
-<summary>Assistente de IA para suporte</summary>
+<summary><strong>Assistente de IA para suporte</strong></summary>
 
 **Problema.** Consultar uma base de conhecimento durante o atendimento e preservar o contexto no encaminhamento a uma pessoa.
 
@@ -63,12 +69,12 @@ Ambiente de experimentação para hospedar serviços usados por agentes. Explora
 
 **Minha participação.** Levantamento de requisitos, desenho do comportamento do agente, integração e acompanhamento de testes.
 
-**Evidência de entrega.** Implementação e validações documentadas.
+**Evidência.** Implementação e validações documentadas.
 
 </details>
 
 <details>
-<summary>Qualificação e agendamento integrados ao CRM</summary>
+<summary><strong>Qualificação e agendamento integrados ao CRM</strong></summary>
 
 **Problema.** Coletar dados do contato, consultar disponibilidade e manter CRM e agenda sincronizados.
 
@@ -76,12 +82,12 @@ Ambiente de experimentação para hospedar serviços usados por agentes. Explora
 
 **Minha participação.** Planejamento, decisões técnicas, integração e revisão dos fluxos com testes.
 
-**Evidência de entrega.** Publicação do fluxo principal e de integrações documentada.
+**Evidência.** Publicação do fluxo principal e de integrações documentada.
 
 </details>
 
 <details>
-<summary>Consolidação de eventos de vendas</summary>
+<summary><strong>Consolidação de eventos de vendas</strong></summary>
 
 **Problema.** Reunir eventos de fontes diferentes em uma base consultável pela operação.
 
@@ -89,33 +95,93 @@ Ambiente de experimentação para hospedar serviços usados por agentes. Explora
 
 **Minha participação.** Desenho da integração e do tratamento de eventos, validação de dados e apoio à sustentação.
 
-**Evidência de entrega.** Entrega do núcleo de consolidação documentada.
+**Evidência.** Entrega do núcleo de consolidação documentada.
 
 </details>
 
-## Tecnologias e ferramentas
+<details>
+<summary><strong>Aplicações web e sustentação</strong></summary>
 
-- **Automação e integrações**. `n8n` `APIs REST` `Webhooks` `JSON` `OAuth` `CRM`
-- **IA aplicada**. `Agentes com LLMs` `RAG` `Chamadas de ferramentas` `Revisão humana`
-- **Software e dados**. `Python` `JavaScript` `TypeScript` `Node.js` `Deno` `SQL` `PostgreSQL` `Supabase` `Git`
-- **Web e infraestrutura**. `React` `Next.js` `FastAPI` `Docker` `Linux` `Nginx`
+**Problema.** Investigar falhas em aplicações e webchats ligados a serviços externos.
 
-## Atividade no GitHub
+**Solução e integrações.** Análise dos eventos da integração, testes e correções ao longo da sustentação.
 
-Atividade dos últimos 365 dias e estatísticas dos repositórios públicos próprios. O calendário inclui as contagens privadas agregadas quando disponibilizadas pelo GitHub.
+**Minha participação.** Diagnóstico, depuração, testes e manutenção das integrações.
 
-<img src="assets/github/resumo.svg" width="880" alt="Contribuições e estatísticas dos repositórios públicos" />
+</details>
 
-<img src="assets/github/calendario.svg" width="880" alt="Calendário com a intensidade das contribuições por dia" />
+<details>
+<summary><strong>CRM multicanal</strong></summary>
 
-<img src="assets/github/calendario-3d.svg" width="880" alt="Calendário isométrico em que a altura mostra a intensidade das contribuições" />
+**Problema.** Organizar atendimento e cadastros em fluxos com múltiplos canais.
+
+**Solução e integrações.** Funis, automações e sincronização de contatos no CRM, com diagnóstico de registros duplicados.
+
+**Minha participação.** Estruturação dos fluxos e solução de inconsistências de cadastros.
+
+</details>
+
+<details>
+<summary><strong>Painéis operacionais e dados</strong></summary>
+
+**Problema.** Dar visibilidade a históricos operacionais e controlar quem pode acessá-los.
+
+**Solução e integrações.** Painéis conectados a dados operacionais, com históricos, perfis de acesso e rotinas de backup.
+
+**Minha participação.** Participação na arquitetura e manutenção dos painéis.
+
+</details>
+
+<a name="tecnologias"></a>
+
+## <img src="assets/perfil/secao-tecnologias.svg" width="480" alt="Tecnologias" />
+
+<p align="center">
+<img src="assets/perfil/stack-software.svg" width="404" alt="Software · Python, TypeScript, React, FastAPI, JavaScript, Node.js, Deno, Next.js, HTML/CSS, Git, Testes e depuração" />
+<img src="assets/perfil/stack-automacao.svg" width="404" alt="IA e automação · n8n, MCP, LLMs, RAG, Agentes conversacionais, Engenharia de prompts, Chamadas de ferramentas, Google Apps Script, DataCrazy" />
+</p>
+
+<p align="center">
+<img src="assets/perfil/stack-dados.svg" width="404" alt="Dados e integrações · PostgreSQL, Supabase, JSON, Webhooks, SQL, APIs REST, HTTP, Edge Functions, OAuth, Google APIs" />
+<img src="assets/perfil/stack-seguranca.svg" width="404" alt="Infraestrutura e segurança · Linux, Docker, Nginx, Acesso, Oracle Cloud (prática), Redes e TCP/IP, Autenticação, OWASP Top 10, LGPD" />
+</p>
+
+**Prática de trabalho**
+
+- Defino escopo, arquitetura e critérios de aceite a partir de necessidades de clientes B2B.
+- Desenvolvo agentes com LLMs, RAG, memória e ferramentas externas, com encaminhamento para atendimento humano.
+- Aplico autenticação, controles de acesso e gestão de credenciais. Documento integrações, investigo falhas e acompanho a sustentação após a entrega.
+
+Em infraestrutura, tenho prática com Oracle Cloud e conhecimentos teóricos de AWS, Azure e Google Cloud.
+
+<a name="atividade-no-github"></a>
+
+## <img src="assets/perfil/secao-atividade-no-github.svg" width="480" alt="Atividade no GitHub" />
+
+Atividade pública e privada agregada dos últimos 365 dias. A distribuição de linguagens usa apenas os repositórios públicos próprios, incluindo o portfólio.
+
+<picture><source media="(max-width: 600px)" srcset="assets/github/resumo-mobile.svg" /><img src="assets/github/resumo.svg" width="880" alt="Totais de contribuições e estatísticas de repositórios públicos" /></picture>
+
+<img src="assets/github/calendario.svg" width="880" alt="Contribuições por dia, em calendário" />
+
+<img src="assets/github/calendario-3d.svg" width="880" alt="Calendário em 3D, com a altura de cada célula indicando intensidade" />
 
 <img src="assets/github/historico.svg" width="880" alt="Histórico de contribuições por mês" />
 
 <img src="assets/github/linguagens.svg" width="880" alt="Linguagens por volume de código nos repositórios públicos próprios" />
 
-[Atividade no GitHub](https://github.com/Had-Yel#contribution-activity) · [Repositórios públicos](https://github.com/Had-Yel?tab=repositories)
+[Ver atividade no GitHub](https://github.com/Had-Yel#contribution-activity)
 
-## Contato e currículo
+<a name="contato"></a>
 
-[LinkedIn](https://www.linkedin.com/in/hadyel-oliveira-6a3048232) · [Currículo em PDF](docs/curriculo-hadyel-oliveira.pdf)
+## <img src="assets/perfil/secao-contato.svg" width="480" alt="Contato e currículo" />
+
+Disponível para oportunidades PJ, CLT e estágio.
+
+<p align="center">
+<a href="https://www.linkedin.com/in/hadyel-oliveira-6a3048232"><img src="assets/perfil/botao-linkedin.svg" width="129" alt="LinkedIn" /></a>
+<a href="docs/curriculo-hadyel-oliveira.pdf"><img src="assets/perfil/botao-curriculo.svg" width="197" alt="Currículo em PDF" /></a>
+<a href="https://github.com/Had-Yel?tab=repositories"><img src="assets/perfil/botao-github.svg" width="150" alt="Repositórios" /></a>
+</p>
+
+<img src="assets/perfil/rodape.svg" width="880" alt="Hadyel de Souza Oliveira · Palhoça, SC" />

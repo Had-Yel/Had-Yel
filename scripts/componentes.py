@@ -46,8 +46,7 @@ REVEAL = """
 """
 
 MOTION_LAYERS = """
-.still-layer {display:none}
-@media(prefers-reduced-motion:reduce){.motion-layer{display:none}.still-layer{display:inline}}
+@media(prefers-reduced-motion:reduce){.motion-layer{display:none}.focus-cycle{clip-path:none}}
 """
 
 
@@ -180,15 +179,19 @@ def hero(profile, compact=False):
 
 def animated_focus(x, y):
     points = [
-        ("Arquitetura de software", "dourado", "1;1;0;0;1", "0;.28;.33;.95;1"),
-        ("Inteligência artificial aplicada", "ciano", "0;0;1;1;0;0", "0;.33;.38;.61;.66;1"),
-        ("Automação e integrações", "menta", "0;0;1;1;0", "0;.66;.71;.95;1"),
+        ("Arquitetura de software", "dourado", "1;1;0;0;1", "0;.29;.333;.977;1"),
+        ("Inteligência artificial aplicada", "ciano", "0;0;1;1;0;0", "0;.333;.362;.623;.666;1"),
+        ("Automação e integrações", "menta", "0;0;1;1;0", "0;.666;.695;.977;1"),
     ]
     body = text(x, y, "›", 22, THEME["dourado"], weight=700)
-    body += '<g class="still-layer">' + text(
-        x+23, y, "Software, IA, automação e integrações", 16, CYAN, weight=700
-    ) + "</g>"
-    body += '<g class="motion-layer">'
+    body += (
+        '<defs><clipPath id="focus-reveal">'
+        f'<rect x="{x+23}" y="{y-20}" width="0" height="26">'
+        '<animate attributeName="width" values="0;342;342" keyTimes="0;.32;1" '
+        'dur="3s" repeatCount="indefinite"/>'
+        '</rect></clipPath></defs>'
+        '<g class="focus-cycle" clip-path="url(#focus-reveal)">'
+    )
     for index, (label, color, values, times) in enumerate(points):
         body += (
             f'<g opacity="{int(index == 0)}">'

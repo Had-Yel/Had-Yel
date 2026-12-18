@@ -1,5 +1,3 @@
-<!-- Gerado a partir de config/perfil.json. -->
-
 # Ecossistema DÔBLA
 
 DÔBLA reúne uma aplicação para coordenar agentes, um método para estruturar projetos e um laboratório para experimentar serviços de infraestrutura.
@@ -36,4 +34,4 @@ Laboratório de serviços remotos para agentes, com experimentos de hospedagem, 
 
 **Tecnologias e práticas**<br />Linux, Python, FastAPI, Docker, Nginx, systemd, TLS
 
-[Voltar ao portfólio](../README.md#projetos-autorais)
+[Voltar ao portfólio](../README.md)

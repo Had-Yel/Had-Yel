@@ -1,0 +1,40 @@
+name: Atualizar estatísticas do perfil
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"   # todo dia, ~03h de Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: metricas-do-perfil
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    if: github.repository == 'Had-Yel/Had-Yel' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Gerar cards com dados reais
+        env:
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
+          GH_USER: ${{ github.repository_owner }}
+        run: python profile/gen_stats.py
+
+      - name: Salvar no repositório
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/stats.svg profile/langs.svg profile/heatmap.svg profile/heatmap-3d.svg
+          git diff --cached --quiet || git commit -m "Atualiza estatísticas do perfil"
+          git push

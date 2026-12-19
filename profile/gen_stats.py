@@ -115,76 +115,79 @@ def stats_card(d):
     return svg(W, H, "\n".join(out), "Estatísticas: " + ", ".join(f"{t[0]} {t[1].lower()}" for t in tiles))
 
 
-def langs_card(d):
-    """Mostra presença por projeto e, quando disponível, dias documentados."""
-    W, gap = 880, 24
-    width = W - 2 * gap
-    presence = d.get("presenca_projetos", {})
-    projects = presence.get("projetos", 0)
-    languages = sorted(presence.get("linguagens", {}).items(), key=lambda pair: (-pair[1], pair[0]))
-    in_projects = presence.get("tecnologias", {})
-    in_reports = d["tecnologias_por_dia"]
-    technologies = sorted((in_projects.keys() | in_reports.keys()) - {"n8n"},
-                          key=lambda name: (-in_projects.get(name, 0), -in_reports.get(name, 0), name))
+def presence_card(d, compact=False):
+    """Renderiza somente o agregado público das associações de projetos."""
+    if set(d) != {"versao", "desde", "presenca_projetos"} or d["versao"] != 2:
+        raise ValueError("Exporte o agregado de projetos versão 2 antes de gerar o cartão.")
+    start = date.fromisoformat(d["desde"])
+    presence = d["presenca_projetos"]
+    if set(presence) != {"projetos", "linguagens", "tecnologias"}:
+        raise ValueError("Agregado de projetos inválido.")
+    projects = presence["projetos"]
+    if type(projects) is not int or projects < 1:
+        raise ValueError("Quantidade de projetos inválida.")
+    groups = []
+    for key in ("linguagens", "tecnologias"):
+        items = presence[key]
+        if not isinstance(items, dict) or not items or any(
+            not name or type(count) is not int or not 1 <= count <= projects
+            for name, count in items.items()
+        ):
+            raise ValueError(f"Contagens inválidas em {key}.")
+        groups.append(sorted(items.items(), key=lambda pair: (-pair[1], pair[0].casefold())))
+    languages, technologies = groups
 
-    # Três colunas acomodam os nomes mais longos e as duas medidas.
-    language_cols, tech_cols = 3, 3
-    language_rows = max(1, (len(languages) + language_cols - 1) // language_cols)
-    tech_rows = (len(technologies) + tech_cols - 1) // tech_cols
-    divider = 90 + language_rows * 24
-    H = divider + 113 + max(0, tech_rows - 1) * 24
-    sample = f"{fmt(projects)} " + ("projeto analisado" if projects == 1 else "projetos analisados")
+    W, gap, columns = (464, 20, 2) if compact else (880, 24, 3)
+    step = (W - 2 * gap) / columns
+    heading = 82 if compact else 61
+    row_height = 24
+    language_rows = (len(languages) + columns - 1) // columns
+    tech_rows = (len(technologies) + columns - 1) // columns
+    divider = heading + 30 + language_rows * row_height
+    H = divider + 49 + tech_rows * row_height
+
+    months = "jan fev mar abr mai jun jul ago set out nov dez".split()
+    scope = f"desde {months[start.month - 1]}/{start.year}"
+    audience = "projeto profissional ou pessoal" if projects == 1 else "projetos profissionais e pessoais"
+    sample = f"{fmt(projects)} {audience} · {scope}"
     out = [
         f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>',
         text(gap, 34, "LINGUAGENS E TECNOLOGIAS MAIS UTILIZADAS", 11.5, VIOLET, MONO, 700, "start",
-             'letter-spacing="1.5"'),
-        text(W - gap, 34, f"{sample} · desde jan/2026", 11, MUTED, MONO, 400, "end"),
-        text(gap, 61, "LINGUAGENS", 11, CYAN, MONO, 700, "start", 'letter-spacing="1"'),
-        text(W - gap, 61, "presença nos projetos", 11, MUTED, MONO, 400, "end"),
+             'letter-spacing="1.4"'),
+        text(gap if compact else W - gap, 55 if compact else 34,
+             sample, 11, MUTED, MONO, 400, "start" if compact else "end"),
+        text(gap, heading, "LINGUAGENS", 11, CYAN, MONO, 700, "start", 'letter-spacing="1"'),
+        text(W - gap, heading, "presença nos projetos", 11, MUTED, MONO, 400, "end"),
     ]
-    for i, (name, count) in enumerate(languages):
-        cx = gap + (i % language_cols) * width / language_cols
-        cy = 90 + (i // language_cols) * 24
-        color = LANG_COLORS.get(name, "#8b949e")
-        out.append('<g><animate attributeName="opacity" from=".35" to="1" dur=".6s" fill="freeze"/>'
-                   f'<circle cx="{cx+5:.1f}" cy="{cy-4}" r="5" fill="{color}"/>'
-                   + text(cx + 18, cy, name, 14, TEXT, SANS, 600)
-                   + text(cx + width / language_cols - 28, cy, f"{count} proj.", 12, MUTED, MONO, 400, "end")
-                   + "</g>")
-    if not languages:
-        out.append(text(gap, 90, "Presença por projeto em apuração", 13, MUTED))
 
-    n8n_projects = in_projects.get("n8n", 0)
-    n8n_days = in_reports.get("n8n", 0)
-    workflow_count = d["n8n_workflows_verificados"]
-    n8n_measures = []
-    if n8n_projects:
-        n8n_measures.append(f"{n8n_projects} proj.")
-    if n8n_days:
-        n8n_measures.append(f"{n8n_days} dias em registros de trabalho")
-    if workflow_count:
-        n8n_measures.append(f"{workflow_count} fluxos verificados")
-    n8n_summary = " · ".join(n8n_measures) or "plataforma de automação"
+    label_inset, count_inset = (14, 6) if compact else (18, 18)
+    language_size = 13.5 if compact else 14
+
+    def rows(entries, top, is_language):
+        for i, (name, count) in enumerate(entries):
+            x = gap + (i % columns) * step
+            y = top + (i // columns) * row_height
+            highlight = not is_language and name == "n8n"
+            measure = f"{fmt(count)} proj."
+            label = text(x + label_inset if is_language else x, y, name, language_size if is_language else (14 if compact else 13),
+                         "#ff7aa4" if highlight else TEXT, SANS, 800 if highlight else 600)
+            total = text(x + step - count_inset, y, measure, 11.5, "#ff7aa4" if highlight else MUTED,
+                         MONO, 700 if highlight else 400, "end")
+            if is_language:
+                marker = f'<circle cx="{x+5:.1f}" cy="{y-4}" r="5" fill="{LANG_COLORS.get(name, "#8b949e")}"/>'
+                out.append('<g><animate attributeName="opacity" from=".35" to="1" dur=".6s" fill="freeze"/>'
+                           + marker + label + total + "</g>")
+            else:
+                out.append(label + total)
+
+    rows(languages, heading + 29, True)
     out.extend([
         f'<line x1="{gap}" y1="{divider}" x2="{W-gap}" y2="{divider}" stroke="{BORDER}"/>',
-        text(gap, divider + 23, "TECNOLOGIAS E AUTOMAÇÕES", 11, CYAN, MONO, 700, "start", 'letter-spacing="1"'),
-        text(W - gap, divider + 23, "proj. = projetos · d = dias registrados", 11, MUTED, MONO, 400, "end"),
-        text(gap, divider + 55, "n8n", 18, "#ff7aa4", SANS, 800),
-        text(73, divider + 55, n8n_summary, 13, TEXT, SANS, 500),
+        text(gap, divider + 24, "TECNOLOGIAS E AUTOMAÇÕES", 11, CYAN, MONO, 700, "start", 'letter-spacing="1"'),
+        text(W - gap, divider + 24, "presença nos projetos", 11, MUTED, MONO, 400, "end"),
     ])
-    for i, name in enumerate(technologies):
-        projects_count, day_count = in_projects.get(name, 0), in_reports.get(name, 0)
-        measures = []
-        if projects_count:
-            measures.append(f"{projects_count} proj.")
-        if day_count:
-            measures.append(f"{day_count} d")
-        cx = gap + (i % tech_cols) * width / tech_cols
-        cy = divider + 86 + (i // tech_cols) * 24
-        out.append(text(cx, cy, name, 13, TEXT, SANS, 600)
-                   + text(cx + width / tech_cols - 22, cy, " · ".join(measures), 11.5, MUTED, MONO, 400, "end"))
-    names = ", ".join(name for name, _ in languages)
-    return svg(W, H, "\n".join(out), f"Linguagens e tecnologias em {sample}. {names}. n8n, {n8n_summary}.")
+    rows(technologies, divider + 52, False)
+    return svg(W, H, "\n".join(out), f"Linguagens e tecnologias · {sample}.")
 
 
 def documented_activity(calendar):
@@ -432,7 +435,8 @@ def render(d):
     recorded, minutes = documented_activity(d["calendar"])
     projects = json.loads((OUT / "estatisticas-projetos.json").read_text(encoding="utf-8"))
     (OUT / "stats.svg").write_text(stats_card(d), encoding="utf-8")
-    (OUT / "langs.svg").write_text(langs_card(projects), encoding="utf-8")
+    (OUT / "langs.svg").write_text(presence_card(projects), encoding="utf-8", newline="\n")
+    (OUT / "langs-mobile.svg").write_text(presence_card(projects, compact=True), encoding="utf-8", newline="\n")
     (OUT / "heatmap.svg").write_text(heatmap(d, recorded, minutes), encoding="utf-8")
     (OUT / "heatmap-3d.svg").write_text(heatmap_3d(d, recorded), encoding="utf-8")
 

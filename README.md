@@ -71,7 +71,10 @@
   <img src="https://github.com/Had-Yel/Had-Yel/raw/refs/heads/main/profile/stats.svg" width="880" alt="Estatísticas do GitHub de Had-Yel" />
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Had-Yel/Had-Yel/main/profile/langs.svg" width="880" alt="Presença de linguagens e tecnologias por projeto, incluindo Python, Bash, JavaScript/TypeScript e SQL, além dos registros de n8n." />
+  <picture>
+    <source media="(max-width: 650px)" srcset="https://raw.githubusercontent.com/Had-Yel/Had-Yel/refs/heads/main/profile/langs-mobile.svg" />
+    <img src="https://raw.githubusercontent.com/Had-Yel/Had-Yel/refs/heads/main/profile/langs.svg?v=projetos-consolidados" width="880" alt="Linguagens e tecnologias ordenadas pela quantidade de projetos profissionais e pessoais em que foram utilizadas." />
+  </picture>
 </p>
 <p align="center">
   <img src="https://github.com/Had-Yel/Had-Yel/raw/refs/heads/main/profile/heatmap.svg" width="880" alt="Contribuições no último ano. Roxo para o GitHub e ciano para os dias de atividade registrados fora dele." />

@@ -17,5 +17,35 @@
     "React": 1,
     "Google Sheets": 2
   },
-  "n8n_workflows_verificados": 0
+  "n8n_workflows_verificados": 0,
+  "presenca_projetos": {
+    "projetos": 8,
+    "linguagens": {
+      "Bash": 2,
+      "CSS": 3,
+      "HTML": 2,
+      "JavaScript": 6,
+      "PowerShell": 1,
+      "Python": 3,
+      "SQL": 5,
+      "Shell": 1,
+      "TypeScript": 5
+    },
+    "tecnologias": {
+      "APIs REST": 2,
+      "DataCrazy": 1,
+      "Deno": 5,
+      "Docker": 1,
+      "FastAPI": 1,
+      "GitHub Actions": 1,
+      "Next.js": 5,
+      "Nginx": 1,
+      "Node.js": 6,
+      "PostgreSQL": 3,
+      "React": 3,
+      "Supabase": 5,
+      "WebSocket": 2,
+      "Webhooks": 3
+    }
+  }
 }

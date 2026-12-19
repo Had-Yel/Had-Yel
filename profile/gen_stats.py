@@ -115,70 +115,77 @@ def stats_card(d):
     return svg(W, H, "\n".join(out), "Estatísticas: " + ", ".join(f"{t[0]} {t[1].lower()}" for t in tiles))
 
 
-def langs_card(d, limit=7):
-    W, H = 880, 266
-    lines = d["linhas"]
-    total = sum(lines.values())
-    projects = d["projetos_com_codigo"]
-    coverage = f"{fmt(total)} linhas atribuídas em {projects} " + ("projeto" if projects == 1 else "projetos")
-    ordered = sorted(lines.items(), key=lambda pair: (-pair[1], pair[0]))
-    langs = [(name, LANG_COLORS.get(name, "#8b949e"), count) for name, count in ordered[:limit]]
-    rest = total - sum(count for _, _, count in langs)
-    if rest:
-        langs.append(("Outras", "#3b4058", rest))
+def langs_card(d):
+    """Mostra presença por projeto e, quando disponível, dias documentados."""
+    W, gap = 880, 24
+    width = W - 2 * gap
+    presence = d.get("presenca_projetos", {})
+    projects = presence.get("projetos", 0)
+    languages = sorted(presence.get("linguagens", {}).items(), key=lambda pair: (-pair[1], pair[0]))
+    in_projects = presence.get("tecnologias", {})
+    in_reports = d["tecnologias_por_dia"]
+    technologies = sorted((in_projects.keys() | in_reports.keys()) - {"n8n"},
+                          key=lambda name: (-in_projects.get(name, 0), -in_reports.get(name, 0), name))
 
+    # Quatro colunas acomodam os nomes das linguagens. As tecnologias têm
+    # três, para que as duas medidas possam aparecer na mesma linha.
+    language_cols, tech_cols = 4, 3
+    language_rows = max(1, (len(languages) + language_cols - 1) // language_cols)
+    tech_rows = (len(technologies) + tech_cols - 1) // tech_cols
+    divider = 90 + language_rows * 24
+    H = divider + 113 + max(0, tech_rows - 1) * 24
+    sample = f"{fmt(projects)} " + ("projeto analisado" if projects == 1 else "projetos analisados")
     out = [
         f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>',
-        text(24, 34, "LINGUAGENS E TECNOLOGIAS MAIS UTILIZADAS", 11.5, VIOLET, MONO, 700, "start",
+        text(gap, 34, "LINGUAGENS E TECNOLOGIAS MAIS UTILIZADAS", 11.5, VIOLET, MONO, 700, "start",
              'letter-spacing="1.5"'),
-        text(W - 24, 34, "amostra consolidada · desde jan/2026", 11, MUTED, MONO, 400, "end"),
-        text(24, 61, "LINGUAGENS", 11, CYAN, MONO, 700, "start", 'letter-spacing="1"'),
-        text(W - 24, 61, coverage, 11, MUTED, MONO, 400, "end"),
-        f'<clipPath id="bar"><rect x="24" y="73" width="{W-48}" height="12" rx="6"/></clipPath>',
-        f'<rect x="24" y="73" width="{W-48}" height="12" rx="6" fill="#1b1f2e"/>',
+        text(W - gap, 34, f"{sample} · desde jan/2026", 11, MUTED, MONO, 400, "end"),
+        text(gap, 61, "LINGUAGENS", 11, CYAN, MONO, 700, "start", 'letter-spacing="1"'),
+        text(W - gap, 61, "presença nos projetos", 11, MUTED, MONO, 400, "end"),
     ]
-    x, width = 24.0, W - 48
-    segments = []
-    for i, (name, color, count) in enumerate(langs):
-        share = count / total
-        size = width * share
-        segments.append(
-            f'<rect x="{x:.1f}" y="73" width="0" height="12" fill="{color}">'
-            f'<animate attributeName="width" from="0" to="{size:.1f}" dur=".7s" begin="{.2 + i*.12:.2f}s" '
-            'fill="freeze"/></rect>'
-        )
-        x += size
-        cx = 24 + (i % 4) * (width / 4)
-        cy = 111 + (i // 4) * 25
-        pct = f"{share * 100:.1f}%".replace(".", ",")
-        out.append(f'<circle cx="{cx+5:.1f}" cy="{cy-4}" r="5" fill="{color}"/>'
+    for i, (name, count) in enumerate(languages):
+        cx = gap + (i % language_cols) * width / language_cols
+        cy = 90 + (i // language_cols) * 24
+        color = LANG_COLORS.get(name, "#8b949e")
+        out.append('<g><animate attributeName="opacity" from=".35" to="1" dur=".6s" fill="freeze"/>'
+                   f'<circle cx="{cx+5:.1f}" cy="{cy-4}" r="5" fill="{color}"/>'
                    + text(cx + 18, cy, name, 14, TEXT, SANS, 600)
-                   + text(cx + width / 4 - 28, cy, pct, 12.5, MUTED, MONO, 400, "end"))
-    out.append(f'<g clip-path="url(#bar)">{"".join(segments)}</g>')
-    if not langs:
-        out.append(text(24, 111, "Sem linhas com autoria verificável nesta amostra", 13, MUTED))
+                   + text(cx + width / language_cols - 28, cy, f"{count} proj.", 12, MUTED, MONO, 400, "end")
+                   + "</g>")
+    if not languages:
+        out.append(text(gap, 90, "Presença por projeto em apuração", 13, MUTED))
 
-    documented = d["tecnologias_por_dia"]
+    n8n_projects = in_projects.get("n8n", 0)
+    n8n_days = in_reports.get("n8n", 0)
     workflow_count = d["n8n_workflows_verificados"]
-    n8n_days = documented.get("n8n", 0)
-    n8n_summary = f"{n8n_days} dias em registros de trabalho" if n8n_days else "plataforma de automação"
+    n8n_measures = []
+    if n8n_projects:
+        n8n_measures.append(f"{n8n_projects} proj.")
+    if n8n_days:
+        n8n_measures.append(f"{n8n_days} dias em registros de trabalho")
     if workflow_count:
-        n8n_summary += f" · {workflow_count} fluxos verificados"
+        n8n_measures.append(f"{workflow_count} fluxos verificados")
+    n8n_summary = " · ".join(n8n_measures) or "plataforma de automação"
     out.extend([
-        f'<line x1="24" y1="155" x2="{W-24}" y2="155" stroke="{BORDER}"/>',
-        text(24, 178, "TECNOLOGIAS E AUTOMAÇÕES", 11, CYAN, MONO, 700, "start", 'letter-spacing="1"'),
-        text(W - 24, 178, "dias com evidência em registros de trabalho", 11, MUTED, MONO, 400, "end"),
-        text(24, 211, "n8n", 18, "#ff7aa4", SANS, 800),
-        text(73, 211, n8n_summary, 13, TEXT, SANS, 500),
+        f'<line x1="{gap}" y1="{divider}" x2="{W-gap}" y2="{divider}" stroke="{BORDER}"/>',
+        text(gap, divider + 23, "TECNOLOGIAS E AUTOMAÇÕES", 11, CYAN, MONO, 700, "start", 'letter-spacing="1"'),
+        text(W - gap, divider + 23, "proj. = projetos · d = dias registrados", 11, MUTED, MONO, 400, "end"),
+        text(gap, divider + 55, "n8n", 18, "#ff7aa4", SANS, 800),
+        text(73, divider + 55, n8n_summary, 13, TEXT, SANS, 500),
     ])
-    tech = [(name, days) for name, days in sorted(documented.items(), key=lambda pair: (-pair[1], pair[0]))
-            if name != "n8n"][:4]
-    for i, (name, count) in enumerate(tech):
-        cx = 24 + i * (width / 4)
-        out.append(text(cx, 241, name, 13, TEXT, SANS, 600)
-                   + text(cx + width / 4 - 28, 241, f"{count} d", 11.5, MUTED, MONO, 400, "end"))
-    title = "; ".join(f"{name} {count} linhas" for name, _, count in langs)
-    return svg(W, H, "\n".join(out), f"Linguagens e tecnologias mais utilizadas. {title}. n8n: {n8n_summary}.")
+    for i, name in enumerate(technologies):
+        projects_count, day_count = in_projects.get(name, 0), in_reports.get(name, 0)
+        measures = []
+        if projects_count:
+            measures.append(f"{projects_count} proj.")
+        if day_count:
+            measures.append(f"{day_count} d")
+        cx = gap + (i % tech_cols) * width / tech_cols
+        cy = divider + 86 + (i // tech_cols) * 24
+        out.append(text(cx, cy, name, 13, TEXT, SANS, 600)
+                   + text(cx + width / tech_cols - 22, cy, " · ".join(measures), 11.5, MUTED, MONO, 400, "end"))
+    names = ", ".join(name for name, _ in languages)
+    return svg(W, H, "\n".join(out), f"Linguagens e tecnologias em {sample}. {names}. n8n, {n8n_summary}.")
 
 
 def documented_activity(calendar):

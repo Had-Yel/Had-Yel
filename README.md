@@ -36,9 +36,9 @@
 ## <img src="profile/title-building.svg" width="880" alt="04 / Em construção" />
 
 <p align="center">
-  <img src="profile/project-dobla-dev.svg" width="49%" alt="DÔBLA.dev · Bridge e plataforma multiagente para orquestrar agentes de IA, ferramentas e serviços, com automações, no-code, supervisão humana e CRM experimental." />
-  <img src="profile/project-dobla-cloud.svg" width="49%" alt="DÔBLA Cloud · Infraestrutura autoral em nuvem para agentes e serviços de IA, com automação, processamento de voz, monitoramento, segurança e recuperação de serviços." />
-  <img src="profile/project-dobla-forge-v1.svg" width="49%" alt="DÔBLA Forge · Framework autoral de engenharia, arquitetura e governança de IA, com padrões e protocolos para desenvolvimento, gestão de contexto, autonomia e supervisão humana." />
+  <img src="https://github.com/Had-Yel/Had-Yel/raw/refs/heads/main/profile/project-dobla-dev.svg" width="49%" alt="DÔBLA.dev · Bridge e plataforma multiagente para orquestrar agentes de IA, ferramentas e serviços, com automações, no-code, supervisão humana e CRM experimental." />
+  <img src="https://github.com/Had-Yel/Had-Yel/raw/refs/heads/main/profile/project-dobla-cloud.svg" width="49%" alt="DÔBLA Cloud · Infraestrutura autoral em nuvem para agentes e serviços de IA, com automação, processamento de voz, monitoramento, segurança e recuperação de serviços." />
+  <img src="https://github.com/Had-Yel/Had-Yel/raw/refs/heads/main/profile/project-dobla-forge-v1.svg" width="49%" alt="DÔBLA Forge · Framework autoral de engenharia, arquitetura e governança de IA, com padrões e protocolos para desenvolvimento, gestão de contexto, autonomia e supervisão humana." />
   <img src="profile/project-dobla-live.svg" width="49%" alt="DÔBLA Live · Extensão do DÔBLA.dev integrada ao DÔBLA Cloud para reuniões por voz com agentes de IA, com tradução e transcrição das conversas." />
 </p>
 
@@ -68,16 +68,16 @@
 ## <img src="profile/title-stats.svg" width="880" alt="06 / Atividade" />
 
 <p align="center">
-  <img src="profile/stats.svg" width="880" alt="Estatísticas do GitHub de Had-Yel" />
+  <img src="https://github.com/Had-Yel/Had-Yel/raw/refs/heads/main/profile/stats.svg" width="880" alt="Estatísticas do GitHub de Had-Yel" />
 </p>
 <p align="center">
-  <img src="profile/langs.svg" width="880" alt="Linguagens e tecnologias mais utilizadas, com código atribuído e registros de automação n8n." />
+  <img src="https://github.com/Had-Yel/Had-Yel/raw/refs/heads/main/profile/langs.svg" width="880" alt="Linguagens e tecnologias mais utilizadas, com código atribuído e registros de automação n8n." />
 </p>
 <p align="center">
-  <img src="profile/heatmap.svg" width="880" alt="Contribuições no último ano. Roxo para o GitHub e ciano para os dias de atividade registrados fora dele." />
+  <img src="https://github.com/Had-Yel/Had-Yel/raw/refs/heads/main/profile/heatmap.svg" width="880" alt="Contribuições no último ano. Roxo para o GitHub e ciano para os dias de atividade registrados fora dele." />
 </p>
 <p align="center">
-  <img src="profile/heatmap-3d.svg" width="880" alt="Contribuições no último ano em 3D. A altura mostra as contribuições no GitHub e o ciano identifica a atividade registrada fora dele." />
+  <img src="https://github.com/Had-Yel/Had-Yel/raw/refs/heads/main/profile/heatmap-3d.svg" width="880" alt="Contribuições no último ano em 3D. A altura mostra as contribuições no GitHub e o ciano identifica a atividade registrada fora dele." />
 </p>
 
 ## <img src="profile/title-contact.svg" width="880" alt="07 / Contato" />

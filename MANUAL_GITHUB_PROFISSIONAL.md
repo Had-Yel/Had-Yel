@@ -55,7 +55,7 @@ Para regenerar os dois calendários antes de um commit, execute `python profile/
 
 ## Linguagens e tecnologias mais utilizadas
 
-O cartão mostra a presença de linguagens e tecnologias nos projetos documentados, cuja autoria foi confirmada por Hadyel. Cada linguagem ou tecnologia conta uma vez por projeto. A auditoria usa arquivos versionados de revisões a partir de 01/01/2026, identifica linguagens por arquivos elegíveis e verifica tecnologias por código e configuração. Cópias, dependências, arquivos gerados e dumps ficam fora. A soma das contagens pode superar o número de projetos, pois cada projeto pode usar várias tecnologias.
+O cartão mostra a presença de linguagens e tecnologias nos projetos documentados, cuja autoria foi confirmada por Hadyel. Cada linguagem ou tecnologia conta uma vez por projeto. A categoria JavaScript/TypeScript inclui projetos que usam uma ou ambas as linguagens. A auditoria usa arquivos versionados de revisões a partir de 01/01/2026, identifica linguagens por arquivos elegíveis e verifica tecnologias por código e configuração. Cópias, dependências, arquivos gerados e dumps ficam fora. A soma das contagens pode superar o número de projetos, pois cada projeto pode usar várias tecnologias.
 
 A medida em dias vem dos registros de trabalho datados. Uma tecnologia pode ter evidência só nos registros, só nos arquivos dos projetos ou nas duas fontes. O n8n tem destaque próprio e aparece como tecnologia de automação.
 

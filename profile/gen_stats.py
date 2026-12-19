@@ -18,7 +18,7 @@ USER = os.environ.get("GH_USER", "Had-Yel")
 PROFESSIONAL_START = date(2026, 1, 1)
 HEAT_LEVELS = ["#1b1f2e", "#3b2a6b", "#5b3fb0", "#8b6cf0", "#c4b5fd"]
 
-LANG_COLORS = {"TypeScript": "#3178c6", "Python": "#3572A5", "JavaScript": "#f1e05a", "C": "#a8b9cc",
+LANG_COLORS = {"JavaScript/TypeScript": "#f1e05a", "Python": "#3572A5", "C": "#a8b9cc",
                "C++": "#f34b7d", "COBOL": "#22d3ee", "Java": "#b07219", "SQL": "#e38c00",
                "HTML": "#e34c26", "CSS": "#a78bfa", "PowerShell": "#5391fe", "Bash": "#4ade80",
                "Google Apps Script": "#34a853"}
@@ -127,9 +127,8 @@ def langs_card(d):
     technologies = sorted((in_projects.keys() | in_reports.keys()) - {"n8n"},
                           key=lambda name: (-in_projects.get(name, 0), -in_reports.get(name, 0), name))
 
-    # Quatro colunas acomodam os nomes das linguagens. As tecnologias têm
-    # três, para que as duas medidas possam aparecer na mesma linha.
-    language_cols, tech_cols = 4, 3
+    # Três colunas acomodam os nomes mais longos e as duas medidas.
+    language_cols, tech_cols = 3, 3
     language_rows = max(1, (len(languages) + language_cols - 1) // language_cols)
     tech_rows = (len(technologies) + tech_cols - 1) // tech_cols
     divider = 90 + language_rows * 24

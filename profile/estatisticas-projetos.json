@@ -24,12 +24,11 @@
       "Bash": 2,
       "CSS": 3,
       "HTML": 2,
-      "JavaScript": 6,
+      "JavaScript/TypeScript": 6,
       "PowerShell": 1,
       "Python": 3,
       "SQL": 5,
-      "Shell": 1,
-      "TypeScript": 5
+      "Shell": 1
     },
     "tecnologias": {
       "APIs REST": 2,

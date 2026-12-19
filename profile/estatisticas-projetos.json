@@ -1,0 +1,21 @@
+{
+  "desde": "2026-01-01",
+  "apurado_em": "2026-12-19",
+  "projetos_com_codigo": 1,
+  "linhas": {
+    "JavaScript": 1418,
+    "HTML": 2
+  },
+  "tecnologias_por_projeto": {
+    "React": 1
+  },
+  "tecnologias_por_dia": {
+    "DataCrazy": 23,
+    "Webhooks": 12,
+    "n8n": 8,
+    "Supabase": 6,
+    "React": 1,
+    "Google Sheets": 2
+  },
+  "n8n_workflows_verificados": 0
+}

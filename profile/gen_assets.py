@@ -308,17 +308,17 @@ SMALL = [
 ]
 BUILDING = [
     ("dobla-dev", "SOFTWARE · IA", "DÔBLA.dev",
-     "Ambiente web para organizar projetos, tarefas e agentes, acompanhar execuções e prever pontos de revisão humana.",
-     ["Next.js", "React", "TypeScript"], GREEN, "EM CONSTRUÇÃO"),
+     "Bridge e plataforma multiagente para orquestrar agentes de IA, ferramentas e serviços, com automações, no-code, supervisão humana e CRM experimental.",
+     ["Next.js","React","TypeScript"], GREEN, "EM CONSTRUÇÃO"),
     ("dobla-cloud", "INFRA · SERVIÇOS", "DÔBLA Cloud",
-     "Laboratório de serviços remotos para agentes, com experimentos de hospedagem, publicação de APIs e integração.",
-     ["Linux", "FastAPI", "Docker"], CYAN, "EM CONSTRUÇÃO"),
-    ("dobla-forge-v1", "MÉTODO · GOVERNANÇA", "DÔBLA Forge V1",
-     "Versão documental que orienta o DÔBLA.dev, com contratos, permissões, supervisão humana e critérios de aceite.",
-     ["Harness", "Loops", "Governança"], PINK, "PRIVADO"),
-    ("adaptacao-agentes", "INTEGRAÇÃO · AGENTES", "Adaptação de Runtime",
-     "Experimento de compatibilidade em um fork de ferramenta de terceiros, com ajustes de comunicação, eventos e testes.",
-     ["Node.js", "JSON-RPC", "SQLite"], VIOLET, "EXPERIMENTO"),
+     "Infraestrutura autoral em nuvem para agentes e serviços de IA, com automação, processamento de voz, monitoramento, segurança e recuperação de serviços.",
+     ["Linux","FastAPI","Docker"], CYAN, "EM CONSTRUÇÃO"),
+    ("dobla-forge-v1", "MÉTODO · GOVERNANÇA", "DÔBLA Forge",
+     "Framework autoral de engenharia, arquitetura e governança de IA, com padrões e protocolos para desenvolvimento, gestão de contexto, autonomia e supervisão humana.",
+     ["Harness","Loops","Governança"], PINK, "PRIVADO"),
+    ("dobla-live", "VOZ · AGENTES", "DÔBLA Live",
+     "Extensão do DÔBLA.dev integrada ao DÔBLA Cloud para reuniões por voz com agentes de IA, com tradução e transcrição das conversas.",
+     ["Voz","Tradução","Transcrição"], VIOLET, "EM CONSTRUÇÃO"),
 ]
 
 

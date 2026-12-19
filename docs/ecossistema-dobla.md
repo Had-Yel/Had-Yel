@@ -1,6 +1,6 @@
 # Ecossistema DÔBLA
 
-DÔBLA reúne uma aplicação para coordenar agentes, um método para estruturar projetos e um laboratório para experimentar serviços de infraestrutura.
+DÔBLA reúne uma plataforma multiagente, infraestrutura em nuvem, um framework de engenharia e uma extensão para reuniões por voz.
 
 <a name="dobla-dev"></a>
 
@@ -8,7 +8,7 @@ DÔBLA reúne uma aplicação para coordenar agentes, um método para estruturar
 
 **Privado · Em desenvolvimento** · Ambiente de coordenação de agentes
 
-Organiza projetos, tarefas e agentes especializados em um ambiente web com acompanhamento de execuções e pontos de revisão humana.
+Bridge e plataforma multiagente para orquestrar agentes de IA, ferramentas e serviços, com automações, no-code, supervisão humana e CRM experimental.
 
 **Tecnologias e práticas**<br />Next.js, React, TypeScript, Node.js, WebSocket
 
@@ -18,7 +18,7 @@ Organiza projetos, tarefas e agentes especializados em um ambiente web com acomp
 
 **V0 pública** · Governança e engenharia
 
-Framework documental para definir contratos, permissões e critérios de aceite. A V1 orienta o DÔBLA.dev.
+Framework autoral de engenharia, arquitetura e governança de IA, com padrões e protocolos para desenvolvimento, gestão de contexto, autonomia e supervisão humana.
 
 **Tecnologias e práticas**<br />Markdown, Especificações, Contratos
 
@@ -28,10 +28,18 @@ Framework documental para definir contratos, permissões e critérios de aceite.
 
 ## DÔBLA Cloud
 
-**Privado · Laboratório** · Infraestrutura experimental
+**Privado · Em desenvolvimento** · Infraestrutura para agentes e serviços de IA
 
-Laboratório de serviços remotos para agentes, com experimentos de hospedagem, publicação de APIs e integração entre ambientes.
+Infraestrutura autoral em nuvem para agentes e serviços de IA, com automação, processamento de voz, monitoramento, segurança e recuperação de serviços.
 
 **Tecnologias e práticas**<br />Linux, Python, FastAPI, Docker, Nginx, systemd, TLS
+
+<a name="dobla-live"></a>
+
+## DÔBLA Live
+
+**Em desenvolvimento** · Reuniões por voz com agentes
+
+Extensão do DÔBLA.dev integrada ao DÔBLA Cloud para reuniões por voz com agentes de IA, com tradução e transcrição das conversas.
 
 [Voltar ao portfólio](../README.md)

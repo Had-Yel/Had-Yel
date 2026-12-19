@@ -36,10 +36,10 @@
 ## <img src="profile/title-building.svg" width="880" alt="04 / Em construção" />
 
 <p align="center">
-  <img src="profile/project-dobla-dev.svg" width="49%" alt="DÔBLA.dev: ambiente para coordenação de agentes" />
-  <img src="profile/project-dobla-cloud.svg" width="49%" alt="DÔBLA Cloud" />
-  <img src="profile/project-dobla-forge-v1.svg" width="49%" alt="DÔBLA Forge V1" />
-  <img src="profile/project-adaptacao-agentes.svg" width="49%" alt="Adaptação experimental de ferramentas de agentes" />
+  <img src="profile/project-dobla-dev.svg" width="49%" alt="DÔBLA.dev · Bridge e plataforma multiagente para orquestrar agentes de IA, ferramentas e serviços, com automações, no-code, supervisão humana e CRM experimental." />
+  <img src="profile/project-dobla-cloud.svg" width="49%" alt="DÔBLA Cloud · Infraestrutura autoral em nuvem para agentes e serviços de IA, com automação, processamento de voz, monitoramento, segurança e recuperação de serviços." />
+  <img src="profile/project-dobla-forge-v1.svg" width="49%" alt="DÔBLA Forge · Framework autoral de engenharia, arquitetura e governança de IA, com padrões e protocolos para desenvolvimento, gestão de contexto, autonomia e supervisão humana." />
+  <img src="profile/project-dobla-live.svg" width="49%" alt="DÔBLA Live · Extensão do DÔBLA.dev integrada ao DÔBLA Cloud para reuniões por voz com agentes de IA, com tradução e transcrição das conversas." />
 </p>
 
 <p align="center"><sub>🔒 <a href="docs/ecossistema-dobla.md">Visão geral dos projetos privados e em desenvolvimento.</a></sub></p>
@@ -47,7 +47,7 @@
 ## <img src="profile/title-stack.svg" width="880" alt="05 / Tecnologias" />
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,py,js,c,nodejs,deno,html,css,react,nextjs,fastapi,postgres,supabase,sqlite,docker,linux,nginx,git,github,githubactions,notion,bash,powershell,md&theme=dark&perline=12" alt="TypeScript, Python, JavaScript, C, Node.js, Deno, HTML, CSS, React, Next.js, FastAPI, PostgreSQL, Supabase, SQLite, Docker, Linux, Nginx, Git, GitHub, GitHub Actions, Notion, Bash, PowerShell e Markdown" />
+  <img src="profile/tech-stack.svg" width="667" alt="TypeScript, Python, JavaScript, Node.js, Deno, HTML, CSS, React, Next.js, API REST, PostgreSQL, Supabase, Docker, Linux, Nginx, Git, GitHub, Notion, Bash, PowerShell, Markdown, n8n, DataCrazy, Oracle Cloud" />
 </p>
 
 ◆ **LINGUAGENS**<br>
@@ -57,13 +57,13 @@
 <kbd>React</kbd> <kbd>Next.js</kbd> <kbd>Node.js</kbd> <kbd>Deno</kbd> <kbd>FastAPI</kbd> <kbd>HTML</kbd> <kbd>CSS</kbd>
 
 ◆ **AUTOMAÇÃO, DADOS E INTEGRAÇÃO**<br>
-<kbd>n8n</kbd> <kbd>DataCrazy</kbd> <kbd>ManyChat</kbd> <kbd>APIs REST</kbd> <kbd>Webhooks</kbd> <kbd>WebSocket</kbd> <kbd>OAuth</kbd> <kbd>PostgreSQL</kbd> <kbd>Supabase</kbd> <kbd>Google Apps Script</kbd>
+<kbd>n8n</kbd> <kbd>DataCrazy</kbd> <kbd>ManyChat</kbd> <kbd>APIs REST</kbd> <kbd>HTTP</kbd> <kbd>JSON</kbd> <kbd>Webhooks</kbd> <kbd>WebSocket</kbd> <kbd>OAuth</kbd> <kbd>API Keys</kbd> <kbd>PostgreSQL</kbd> <kbd>Supabase</kbd> <kbd>Edge Functions</kbd> <kbd>Google APIs</kbd> <kbd>Google Apps Script</kbd> <kbd>Google Sheets</kbd> <kbd>Google Calendar</kbd> <kbd>Google Cloud</kbd>
 
 ◆ **DADOS E IA**<br>
-<kbd>LLMs</kbd> <kbd>RAG</kbd> <kbd>MCP (experimentação)</kbd> <kbd>Agentes de IA</kbd> <kbd>Revisão humana</kbd> <kbd>Harness e Loops (DÔBLA Forge)</kbd>
+<kbd>LLMs</kbd> <kbd>RAG</kbd> <kbd>MCP (experimentação)</kbd> <kbd>Agentes de IA</kbd> <kbd>Engenharia de Prompts</kbd> <kbd>Orquestração Multiagente</kbd> <kbd>Function Calling</kbd> <kbd>Memória de Agentes</kbd> <kbd>Bases de Conhecimento</kbd> <kbd>Harness Engineering</kbd> <kbd>Loop Engineering</kbd> <kbd>Governança de IA</kbd> <kbd>Supervisão Humana</kbd>
 
 ◆ **INFRAESTRUTURA E SEGURANÇA**<br>
-<kbd>Git</kbd> <kbd>GitHub Actions</kbd> <kbd>Docker</kbd> <kbd>Linux</kbd> <kbd>Nginx</kbd> <kbd>Oracle Cloud</kbd> <kbd>OWASP (estudo)</kbd> <kbd>Nmap e Burp Suite (laboratório)</kbd>
+<kbd>Git</kbd> <kbd>GitHub Actions</kbd> <kbd>Docker</kbd> <kbd>Linux</kbd> <kbd>Nginx</kbd> <kbd>Oracle Cloud</kbd> <kbd>TLS</kbd> <kbd>Autenticação</kbd> <kbd>Controle de Acesso</kbd> <kbd>Gestão de Credenciais</kbd> <kbd>OWASP Top 10 (estudo)</kbd> <kbd>Nmap e Burp Suite (laboratório)</kbd>
 
 ## <img src="profile/title-stats.svg" width="880" alt="06 / Atividade" />
 
@@ -71,7 +71,7 @@
   <img src="profile/stats.svg" width="880" alt="Estatísticas do GitHub de Had-Yel" />
 </p>
 <p align="center">
-  <img src="profile/langs.svg" width="880" alt="Linguagens mais usadas" />
+  <img src="profile/langs.svg" width="880" alt="Linguagens e tecnologias mais utilizadas, com código atribuído e registros de automação n8n." />
 </p>
 <p align="center">
   <img src="profile/heatmap.svg" width="880" alt="Contribuições no último ano. Roxo para o GitHub e ciano para os dias de atividade registrados fora dele." />

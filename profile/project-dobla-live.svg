@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 230" width="430" height="230" role="img">
+<title>DÔBLA Live: Extensão do DÔBLA.dev integrada ao DÔBLA Cloud para reuniões por voz com agentes de IA, com tradução e transcrição das conversas.</title>
+<defs><linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity="0"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient>
+<clipPath id="c"><rect width="430" height="230" rx="12"/></clipPath>
+<radialGradient id="gl" cx="1" cy="0" r=".9"><stop offset="0" stop-color="#a78bfa" stop-opacity=".16"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs>
+<rect x=".5" y=".5" width="429" height="229" rx="12" fill="#11131b" stroke="#23273a"/>
+<rect width="430" height="230" rx="12" fill="url(#gl)"/>
+<g clip-path="url(#c)"><rect x="-160" y="0" width="160" height="3" fill="url(#t)"><animate attributeName="x" values="-160;430;430" keyTimes="0;.6;1" dur="4s" repeatCount="indefinite"/></rect></g>
+<text x="24" y="36" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="700" fill="#a78bfa" text-anchor="start" letter-spacing="2.5">VOZ · AGENTES</text>
+<text x="24" y="70" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="25" font-weight="800" fill="#e6e7ee" text-anchor="start" >DÔBLA Live</text>
+<rect x="286.4" y="20" width="119.60000000000001" height="22" rx="11" fill="#fb923c" fill-opacity=".12" stroke="#fb923c" stroke-opacity=".5"/>
+<circle cx="298.4" cy="31" r="3.5" fill="#fb923c"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<text x="352.2" y="35" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="10.5" font-weight="700" fill="#fb923c" text-anchor="middle" letter-spacing="1">EM CONSTRUÇÃO</text>
+<text x="24" y="100" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="400" fill="#b9bccb" text-anchor="start" >Extensão do DÔBLA.dev integrada ao DÔBLA Cloud</text>
+<text x="24" y="122" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="400" fill="#b9bccb" text-anchor="start" >para reuniões por voz com agentes de IA, com</text>
+<text x="24" y="144" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="400" fill="#b9bccb" text-anchor="start" >tradução e transcrição das conversas.</text>
+<rect x="24" y="186" width="40" height="24" rx="12" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".45"/><text x="44.0" y="202.5" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="600" fill="#a78bfa" text-anchor="middle" >Voz</text><rect x="71" y="186" width="74" height="24" rx="12" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".45"/><text x="108.0" y="202.5" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="600" fill="#a78bfa" text-anchor="middle" >Tradução</text><rect x="152" y="186" width="95" height="24" rx="12" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".45"/><text x="199.5" y="202.5" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="600" fill="#a78bfa" text-anchor="middle" >Transcrição</text>
+</svg>

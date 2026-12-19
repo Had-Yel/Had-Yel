@@ -15,14 +15,13 @@ from theme import BORDER, CYAN, GREEN, MONO, MUTED, PANEL, SANS, TEXT, VIOLET, s
 
 OUT = Path(__file__).parent
 USER = os.environ.get("GH_USER", "Had-Yel")
+PROFESSIONAL_START = date(2026, 1, 1)
 HEAT_LEVELS = ["#1b1f2e", "#3b2a6b", "#5b3fb0", "#8b6cf0", "#c4b5fd"]
 
-# Linguagens que só fazem barulho no gráfico
-IGNORED_LANGS = {"Jupyter Notebook", "TeX", "Monkey C", "M4", "HTML", "CSS", "SCSS", "Dockerfile", "Shell", "Makefile",
-                 "Procfile", "Batchfile", "PowerShell", "Mako", "PLpgSQL", "TSQL"}
-
 LANG_COLORS = {"TypeScript": "#3178c6", "Python": "#3572A5", "JavaScript": "#f1e05a", "C": "#a8b9cc",
-               "C++": "#f34b7d", "COBOL": "#22d3ee", "Java": "#b07219", "SQL": "#e38c00"}
+               "C++": "#f34b7d", "COBOL": "#22d3ee", "Java": "#b07219", "SQL": "#e38c00",
+               "HTML": "#e34c26", "CSS": "#a78bfa", "PowerShell": "#5391fe", "Bash": "#4ade80",
+               "Google Apps Script": "#34a853"}
 
 
 # ------------------------------------------------------------------ coleta
@@ -46,13 +45,13 @@ Q_YEAR = """query($login:String!,$from:DateTime!,$to:DateTime!){
       contributionCalendar{ totalContributions weeks{ contributionDays{ date contributionCount } } }
     } } }"""
 
-def visible_commits(token, created, today, days):
+def visible_commits(token, start_date, today, days):
     if not token:
         return None
     commits = 0
     try:
-        for year in range(created.year, today.year + 1):
-            start = max(created, date(year, 1, 1))
+        for year in range(start_date.year, today.year + 1):
+            start = max(start_date, date(year, 1, 1))
             end = min(today, date(year, 12, 31))
             result = gql(Q_YEAR, {"login": USER, "from": f"{start}T00:00:00Z",
                                   "to": f"{end}T23:59:59Z"}, token)["user"]["contributionsCollection"]
@@ -73,31 +72,16 @@ def collect(token):
     today = datetime.now(timezone.utc).date()
     public_user = json.loads(fetch(f"{API}/users/{quote(USER, safe='')}", token))
     created = date.fromisoformat(public_user["created_at"][:10])
-    window_start = today - timedelta(days=364)
-    public_days = contributions(USER, min(created, window_start), today)
-    all_days = {day: count for day, count in public_days.items() if day >= created}
-    recent = {day: count for day, count in public_days.items() if day >= window_start}
-
-    shares, n_proj = {}, 0
-    repos = list(public_repos(USER, token))
-    for repo in repos:
-        if repo["fork"]:
-            continue
-        url = f"{API}/repos/{quote(USER, safe='')}/{quote(repo['name'], safe='')}/languages"
-        sizes = {name: size for name, size in json.loads(fetch(url, os.environ.get("PUBLIC_STATS_TOKEN"))).items()
-                 if name not in IGNORED_LANGS}
-        total = sum(sizes.values())
-        if total:
-            n_proj += 1
-            for name, size in sizes.items():
-                shares[name] = shares.get(name, 0) + size / total
-    langs = sorted(([name, LANG_COLORS.get(name, "#8b949e"), weight * 100 / n_proj]
-                    for name, weight in shares.items()), key=lambda entry: -entry[2])
+    start = max(PROFESSIONAL_START, created)
+    window_start = max(start, today - timedelta(days=364))
+    all_days = contributions(USER, start, today)
+    recent = {day: count for day, count in all_days.items() if day >= window_start}
+    repos = sum(not repo["fork"] for repo in public_repos(USER, token))
     return {
-        "total": sum(all_days.values()), "since": created.year,
-        "commits": visible_commits(token, created, today, all_days),
-        "active": sum(bool(count) for count in recent.values()), "repos": len(repos),
-        "last_year": sum(recent.values()), "langs": langs, "calendar": weeks(recent),
+        "total": sum(all_days.values()), "since": PROFESSIONAL_START.year,
+        "commits": visible_commits(token, start, today, all_days),
+        "active": sum(bool(count) for count in recent.values()), "repos": repos,
+        "last_year": sum(recent.values()), "calendar": weeks(recent),
     }
 
 
@@ -132,63 +116,103 @@ def stats_card(d):
 
 
 def langs_card(d, limit=7):
-    W, H = 880, 150
-    langs = d["langs"][:limit]
-    rest = 100 - sum(l[2] for l in langs)
-    if langs and rest > 0.5:
-        langs = langs + [["Outras", "#3b4058", rest]]
-    out = [f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>',
-           text(24, 38, "LINGUAGENS MAIS USADAS", 11.5, VIOLET, MONO, 700, "start", 'letter-spacing="2"'),
-           text(W - 24, 38, "média entre os projetos públicos", 11.5, MUTED, MONO, 400, "end"),
-           f'<clipPath id="bar"><rect x="24" y="54" width="{W-48}" height="12" rx="6"/></clipPath>',
-           f'<rect x="24" y="54" width="{W-48}" height="12" rx="6" fill="#1b1f2e"/>']
-    x, bw = 24.0, W - 48
-    segs = []
-    for i, (name, color, pct) in enumerate(langs):
-        w = bw * pct / 100
-        segs.append(f'<rect x="{x:.1f}" y="54" width="0" height="12" fill="{color}">'
-                    f'<animate attributeName="width" from="0" to="{w:.1f}" dur=".7s" begin="{0.2 + i*0.12:.2f}s" fill="freeze"/></rect>')
-        x += w
-    out.append(f'<g clip-path="url(#bar)">{"".join(segs)}</g>')
-    if not langs:
-        out.append(text(24, 98, "Sem linguagens detectadas nos repositórios públicos", 14, MUTED))
-    cols = 4
-    for i, (name, color, pct) in enumerate(langs):
-        cx = 24 + (i % cols) * ((W - 48) / cols)
-        cy = 98 + (i // cols) * 26
+    W, H = 880, 266
+    lines = d["linhas"]
+    total = sum(lines.values())
+    projects = d["projetos_com_codigo"]
+    coverage = f"{fmt(total)} linhas atribuídas em {projects} " + ("projeto" if projects == 1 else "projetos")
+    ordered = sorted(lines.items(), key=lambda pair: (-pair[1], pair[0]))
+    langs = [(name, LANG_COLORS.get(name, "#8b949e"), count) for name, count in ordered[:limit]]
+    rest = total - sum(count for _, _, count in langs)
+    if rest:
+        langs.append(("Outras", "#3b4058", rest))
+
+    out = [
+        f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>',
+        text(24, 34, "LINGUAGENS E TECNOLOGIAS MAIS UTILIZADAS", 11.5, VIOLET, MONO, 700, "start",
+             'letter-spacing="1.5"'),
+        text(W - 24, 34, "amostra consolidada · desde jan/2026", 11, MUTED, MONO, 400, "end"),
+        text(24, 61, "LINGUAGENS", 11, CYAN, MONO, 700, "start", 'letter-spacing="1"'),
+        text(W - 24, 61, coverage, 11, MUTED, MONO, 400, "end"),
+        f'<clipPath id="bar"><rect x="24" y="73" width="{W-48}" height="12" rx="6"/></clipPath>',
+        f'<rect x="24" y="73" width="{W-48}" height="12" rx="6" fill="#1b1f2e"/>',
+    ]
+    x, width = 24.0, W - 48
+    segments = []
+    for i, (name, color, count) in enumerate(langs):
+        share = count / total
+        size = width * share
+        segments.append(
+            f'<rect x="{x:.1f}" y="73" width="0" height="12" fill="{color}">'
+            f'<animate attributeName="width" from="0" to="{size:.1f}" dur=".7s" begin="{.2 + i*.12:.2f}s" '
+            'fill="freeze"/></rect>'
+        )
+        x += size
+        cx = 24 + (i % 4) * (width / 4)
+        cy = 111 + (i // 4) * 25
+        pct = f"{share * 100:.1f}%".replace(".", ",")
         out.append(f'<circle cx="{cx+5:.1f}" cy="{cy-4}" r="5" fill="{color}"/>'
                    + text(cx + 18, cy, name, 14, TEXT, SANS, 600)
-                   + text(cx + (W - 48) / cols - 28, cy, f"{pct:.1f}%", 12.5, MUTED, MONO, 400, "end"))
-    return svg(W, H, "\n".join(out), "Linguagens: " + ", ".join(f"{l[0]} {l[2]:.1f}%" for l in langs))
+                   + text(cx + width / 4 - 28, cy, pct, 12.5, MUTED, MONO, 400, "end"))
+    out.append(f'<g clip-path="url(#bar)">{"".join(segments)}</g>')
+    if not langs:
+        out.append(text(24, 111, "Sem linhas com autoria verificável nesta amostra", 13, MUTED))
+
+    documented = d["tecnologias_por_dia"]
+    workflow_count = d["n8n_workflows_verificados"]
+    n8n_days = documented.get("n8n", 0)
+    n8n_summary = f"{n8n_days} dias em registros de trabalho" if n8n_days else "plataforma de automação"
+    if workflow_count:
+        n8n_summary += f" · {workflow_count} fluxos verificados"
+    out.extend([
+        f'<line x1="24" y1="155" x2="{W-24}" y2="155" stroke="{BORDER}"/>',
+        text(24, 178, "TECNOLOGIAS E AUTOMAÇÕES", 11, CYAN, MONO, 700, "start", 'letter-spacing="1"'),
+        text(W - 24, 178, "dias com evidência em registros de trabalho", 11, MUTED, MONO, 400, "end"),
+        text(24, 211, "n8n", 18, "#ff7aa4", SANS, 800),
+        text(73, 211, n8n_summary, 13, TEXT, SANS, 500),
+    ])
+    tech = [(name, days) for name, days in sorted(documented.items(), key=lambda pair: (-pair[1], pair[0]))
+            if name != "n8n"][:4]
+    for i, (name, count) in enumerate(tech):
+        cx = 24 + i * (width / 4)
+        out.append(text(cx, 241, name, 13, TEXT, SANS, 600)
+                   + text(cx + width / 4 - 28, 241, f"{count} d", 11.5, MUTED, MONO, 400, "end"))
+    title = "; ".join(f"{name} {count} linhas" for name, _, count in langs)
+    return svg(W, H, "\n".join(out), f"Linguagens e tecnologias mais utilizadas. {title}. n8n: {n8n_summary}.")
 
 
 def documented_activity(calendar):
     """Cruza os dias documentados com as datas do calendário público."""
     data = json.loads((OUT / "atividade-projetos.json").read_text(encoding="utf-8"))
     visible = {day for week in calendar[-53:] for day, _ in week}
-    year = data["ano"]
     recorded = set()
     minutes = 0
-    seen_months = set()
-    for row in data["meses"]:
-        month, days, measured, duration = (row[k] for k in ("mes", "dias", "dias_com_duracao", "minutos"))
-        if type(month) is not int or not 1 <= month <= 12 or month in seen_months:
-            raise ValueError("Mês inválido ou duplicado")
-        seen_months.add(month)
-        if any(type(day) is not int or not 1 <= day <= monthrange(year, month)[1] for day in days):
-            raise ValueError("Data de atividade inválida")
-        dates = {date(year, month, day).isoformat() for day in days}
-        if len(dates) != len(days) or type(measured) is not int or not 0 <= measured <= len(dates):
-            raise ValueError("Cobertura de dias inválida")
-        if duration is None:
-            if measured:
-                raise ValueError("Dias com duração exigem minutos documentados")
-        elif type(duration) is not int or measured == 0 or not measured <= duration <= measured * 1440:
-            raise ValueError("Duração inválida")
-        recorded.update(dates & visible)
-        # O total é mensal. Só some quando todas as datas do mês estiverem visíveis.
-        if duration and dates <= visible:
-            minutes += duration
+    seen_years = set()
+    for entry in data.get("anos", [data]):
+        year = entry["ano"]
+        if type(year) is not int or not PROFESSIONAL_START.year <= year <= 9999 or year in seen_years:
+            raise ValueError("Ano inválido ou duplicado")
+        seen_years.add(year)
+        seen_months = set()
+        for row in entry["meses"]:
+            month, days, measured, duration = (row[k] for k in ("mes", "dias", "dias_com_duracao", "minutos"))
+            if type(month) is not int or not 1 <= month <= 12 or month in seen_months:
+                raise ValueError("Mês inválido ou duplicado")
+            seen_months.add(month)
+            if any(type(day) is not int or not 1 <= day <= monthrange(year, month)[1] for day in days):
+                raise ValueError("Data de atividade inválida")
+            dates = {date(year, month, day).isoformat() for day in days}
+            if len(dates) != len(days) or type(measured) is not int or not 0 <= measured <= len(dates):
+                raise ValueError("Cobertura de dias inválida")
+            if duration is None:
+                if measured:
+                    raise ValueError("Dias com duração exigem minutos documentados")
+            elif type(duration) is not int or measured == 0 or not measured <= duration <= measured * 1440:
+                raise ValueError("Duração inválida")
+            recorded.update(dates & visible)
+            # O total é mensal. Só some quando todas as datas do mês estiverem visíveis.
+            if duration and dates <= visible:
+                minutes += duration
     return recorded, minutes
 
 
@@ -400,8 +424,9 @@ def heatmap_3d(d, recorded):
 
 def render(d):
     recorded, minutes = documented_activity(d["calendar"])
+    projects = json.loads((OUT / "estatisticas-projetos.json").read_text(encoding="utf-8"))
     (OUT / "stats.svg").write_text(stats_card(d), encoding="utf-8")
-    (OUT / "langs.svg").write_text(langs_card(d), encoding="utf-8")
+    (OUT / "langs.svg").write_text(langs_card(projects), encoding="utf-8")
     (OUT / "heatmap.svg").write_text(heatmap(d, recorded, minutes), encoding="utf-8")
     (OUT / "heatmap-3d.svg").write_text(heatmap_3d(d, recorded), encoding="utf-8")
 

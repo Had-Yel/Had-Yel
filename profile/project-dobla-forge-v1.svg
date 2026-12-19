@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 230" width="430" height="230" role="img">
-<title>DÔBLA Forge V1: Versão documental que orienta o DÔBLA.dev, com contratos, permissões, supervisão humana e critérios de aceite.</title>
+<title>DÔBLA Forge: Framework autoral de engenharia, arquitetura e governança de IA, com padrões e protocolos para desenvolvimento, gestão de contexto, autonomia e supervisão humana.</title>
 <defs><linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#f472b6" stop-opacity="0"/><stop offset=".5" stop-color="#f472b6"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></linearGradient>
 <clipPath id="c"><rect width="430" height="230" rx="12"/></clipPath>
 <radialGradient id="gl" cx="1" cy="0" r=".9"><stop offset="0" stop-color="#f472b6" stop-opacity=".16"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient></defs>
@@ -7,12 +7,13 @@
 <rect width="430" height="230" rx="12" fill="url(#gl)"/>
 <g clip-path="url(#c)"><rect x="-160" y="0" width="160" height="3" fill="url(#t)"><animate attributeName="x" values="-160;430;430" keyTimes="0;.6;1" dur="4s" repeatCount="indefinite"/></rect></g>
 <text x="24" y="36" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="700" fill="#f472b6" text-anchor="start" letter-spacing="2.5">MÉTODO · GOVERNANÇA</text>
-<text x="24" y="70" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="25" font-weight="800" fill="#e6e7ee" text-anchor="start" >DÔBLA Forge V1</text>
+<text x="24" y="70" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="25" font-weight="800" fill="#e6e7ee" text-anchor="start" >DÔBLA Forge</text>
 <rect x="329.6" y="20" width="76.4" height="22" rx="11" fill="#7d8197" fill-opacity=".12" stroke="#7d8197" stroke-opacity=".5"/>
 <circle cx="341.6" cy="31" r="3.5" fill="#7d8197"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>
 <text x="373.8" y="35" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="10.5" font-weight="700" fill="#7d8197" text-anchor="middle" letter-spacing="1">PRIVADO</text>
-<text x="24" y="100" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="400" fill="#b9bccb" text-anchor="start" >Versão documental que orienta o DÔBLA.dev, com</text>
-<text x="24" y="122" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="400" fill="#b9bccb" text-anchor="start" >contratos, permissões, supervisão humana e</text>
-<text x="24" y="144" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="400" fill="#b9bccb" text-anchor="start" >critérios de aceite.</text>
+<text x="24" y="100" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="400" fill="#b9bccb" text-anchor="start" >Framework autoral de engenharia, arquitetura e</text>
+<text x="24" y="122" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="400" fill="#b9bccb" text-anchor="start" >governança de IA, com padrões e protocolos para</text>
+<text x="24" y="144" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="400" fill="#b9bccb" text-anchor="start" >desenvolvimento, gestão de contexto, autonomia e</text>
+<text x="24" y="166" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="400" fill="#b9bccb" text-anchor="start" >supervisão humana.</text>
 <rect x="24" y="186" width="67" height="24" rx="12" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".45"/><text x="57.5" y="202.5" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="600" fill="#f472b6" text-anchor="middle" >Harness</text><rect x="98" y="186" width="54" height="24" rx="12" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".45"/><text x="125.0" y="202.5" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="600" fill="#f472b6" text-anchor="middle" >Loops</text><rect x="159" y="186" width="88" height="24" rx="12" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".45"/><text x="203.0" y="202.5" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="600" fill="#f472b6" text-anchor="middle" >Governança</text>
 </svg>

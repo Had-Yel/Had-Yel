@@ -18,11 +18,11 @@
 <rect x="300" y="0" width="280" height="4" rx="2" fill="#cbd5e1"/>
 <circle cx="352" cy="62" r="30" fill="#cbd5e1" fill-opacity=".12" stroke="#cbd5e1" stroke-opacity=".6" stroke-width="2"/>
 <circle cx="352" cy="62" r="36" fill="none" stroke="#cbd5e1" stroke-opacity=".25" stroke-dasharray="3 5"><animateTransform attributeName="transform" type="rotate" from="0 352 62" to="360 352 62" dur="14s" repeatCount="indefinite"/></circle>
-<text x="352" y="68" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="800" fill="#cbd5e1" text-anchor="middle" >&lt;/&gt;</text>
+<text x="352" y="68" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="800" fill="#cbd5e1" text-anchor="middle" >ϟ</text>
 <text x="400" y="54" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="700" fill="#cbd5e1" text-anchor="start" letter-spacing="2.5">FORMAÇÃO</text>
 <text x="400" y="78" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#e6e7ee" text-anchor="start" >Técnico em Eletrotécnica</text>
 <text x="324" y="124" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="12.5" font-weight="400" fill="#7d8197" text-anchor="start" >IFRS · 2022</text>
-<text x="324" y="152" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#e6e7ee" text-anchor="start" >Formação técnica concluída</text>
+<text x="324" y="152" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#e6e7ee" text-anchor="start" >Formação técnica com foco em projetos e automação</text>
 </g>
 <g opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".5s" begin="0.6s" fill="freeze"/>
 <animateTransform attributeName="transform" type="translate" from="0 12" to="0 0" dur=".5s" begin="0.6s" fill="freeze"/>
@@ -34,6 +34,6 @@
 <text x="700" y="54" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="700" fill="#22d3ee" text-anchor="start" letter-spacing="2.5">PROJETO AUTORAL</text>
 <text x="700" y="78" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="700" fill="#e6e7ee" text-anchor="start" >DÔBLA Forge</text>
 <text x="624" y="124" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="12.5" font-weight="400" fill="#7d8197" text-anchor="start" >Repositório público</text>
-<text x="624" y="152" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#e6e7ee" text-anchor="start" >Framework documental para agentes</text>
+<text x="624" y="152" font-family="'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#e6e7ee" text-anchor="start" >Framework de engenharia e governaça de IA</text>
 </g>
 </svg>

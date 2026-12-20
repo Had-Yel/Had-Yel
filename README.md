@@ -72,8 +72,8 @@
 </p>
 <p align="center">
   <picture>
-    <source media="(max-width: 650px)" srcset="https://raw.githubusercontent.com/Had-Yel/Had-Yel/refs/heads/main/profile/langs-mobile.svg" />
-    <img src="https://raw.githubusercontent.com/Had-Yel/Had-Yel/refs/heads/main/profile/langs.svg?v=projetos-consolidados" width="880" alt="Linguagens e tecnologias ordenadas pela quantidade de projetos profissionais e pessoais em que foram utilizadas." />
+    <source media="(max-width: 650px)" srcset="https://raw.githubusercontent.com/Had-Yel/Had-Yel/refs/heads/main/profile/langs-mobile.svg?v=selecao-tecnologias" />
+    <img src="https://raw.githubusercontent.com/Had-Yel/Had-Yel/refs/heads/main/profile/langs.svg?v=selecao-tecnologias" width="880" alt="Linguagens e tecnologias ordenadas pela quantidade de projetos profissionais e pessoais em que foram utilizadas." />
   </picture>
 </p>
 <p align="center">

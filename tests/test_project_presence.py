@@ -20,6 +20,8 @@ class PresenceCardTest(unittest.TestCase):
 
     def test_desktop_and_mobile_have_the_same_ranking(self):
         dataset = self.data["presenca_projetos"]
+        selection = json.loads((PROFILE / "tecnologias-exibidas.json").read_text(encoding="utf-8"))
+        self.assertCountEqual(dataset["tecnologias"].keys(), selection)
         expected = []
         for name in ("linguagens", "tecnologias"):
             expected.extend(sorted(dataset[name].items(), key=lambda item: (-item[1], item[0].casefold())))
@@ -33,6 +35,18 @@ class PresenceCardTest(unittest.TestCase):
                             if i + 1 < len(labels) and labels[i + 1].endswith(" proj.")]
                 self.assertEqual(rendered, [(name, f"{count} proj.") for name, count in expected])
                 self.assertEqual(labels.count("n8n"), 1)
+
+    def test_rejects_aggregate_outside_the_editorial_selection(self):
+        for add in (True, False):
+            with self.subTest(add=add):
+                data = copy.deepcopy(self.data)
+                technologies = data["presenca_projetos"]["tecnologias"]
+                if add:
+                    technologies["Tecnologia fora da seleção"] = 1
+                else:
+                    technologies.pop(next(iter(technologies)))
+                with self.assertRaisesRegex(ValueError, "seleção editorial"):
+                    presence_card(data)
 
     def test_rejects_private_or_legacy_fields(self):
         data = copy.deepcopy(self.data)

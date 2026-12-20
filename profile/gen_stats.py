@@ -126,11 +126,18 @@ def presence_card(d, compact=False):
     projects = presence["projetos"]
     if type(projects) is not int or projects < 1:
         raise ValueError("Quantidade de projetos inválida.")
+    selection = json.loads(Path(__file__).with_name("tecnologias-exibidas.json").read_text(encoding="utf-8"))
+    if (not isinstance(selection, list) or not selection
+            or any(not isinstance(name, str) or not name.strip() for name in selection)
+            or len(selection) != len(set(selection))):
+        raise ValueError("Seleção editorial inválida.")
+    if not isinstance(presence["tecnologias"], dict) or set(presence["tecnologias"]) != set(selection):
+        raise ValueError("O agregado precisa corresponder à seleção editorial de tecnologias.")
     groups = []
     for key in ("linguagens", "tecnologias"):
         items = presence[key]
         if not isinstance(items, dict) or not items or any(
-            not name or type(count) is not int or not 1 <= count <= projects
+            not name or type(count) is not int or not (1 if key == "linguagens" else 0) <= count <= projects
             for name, count in items.items()
         ):
             raise ValueError(f"Contagens inválidas em {key}.")

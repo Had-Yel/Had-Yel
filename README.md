@@ -57,13 +57,13 @@
 <kbd>React</kbd> <kbd>Next.js</kbd> <kbd>Node.js</kbd> <kbd>Deno</kbd> <kbd>FastAPI</kbd> <kbd>HTML</kbd> <kbd>CSS</kbd>
 
 ◆ **AUTOMAÇÃO, DADOS E INTEGRAÇÃO**<br>
-<kbd>n8n</kbd> <kbd>DataCrazy</kbd> <kbd>ManyChat</kbd> <kbd>APIs REST</kbd> <kbd>HTTP</kbd> <kbd>JSON</kbd> <kbd>Webhooks</kbd> <kbd>WebSocket</kbd> <kbd>OAuth</kbd> <kbd>API Keys</kbd> <kbd>PostgreSQL</kbd> <kbd>Supabase</kbd> <kbd>Edge Functions</kbd> <kbd>Google APIs</kbd> <kbd>Google Apps Script</kbd> <kbd>Google Sheets</kbd> <kbd>Google Calendar</kbd> <kbd>Google Cloud</kbd>
+<kbd>n8n</kbd> <kbd>DataCrazy</kbd> <kbd>ManyChat</kbd> <kbd>APIs REST</kbd> <kbd>HTTP</kbd> <kbd>JSON</kbd> <kbd>Webhooks</kbd> <kbd>WebSocket</kbd> <kbd>OAuth</kbd> <kbd>API Keys</kbd> <kbd>PostgreSQL</kbd> <kbd>Supabase</kbd> <kbd>Edge Functions</kbd> <kbd>Google APIs</kbd> <kbd>Google Apps Script</kbd> <kbd>Google Cloud</kbd>
 
 ◆ **DADOS E IA**<br>
-<kbd>LLMs</kbd> <kbd>RAG</kbd> <kbd>MCP (experimentação)</kbd> <kbd>Agentes de IA</kbd> <kbd>Engenharia de Prompts</kbd> <kbd>Orquestração Multiagente</kbd> <kbd>Function Calling</kbd> <kbd>Memória de Agentes</kbd> <kbd>Bases de Conhecimento</kbd> <kbd>Harness Engineering</kbd> <kbd>Loop Engineering</kbd> <kbd>Governança de IA</kbd> <kbd>Supervisão Humana</kbd>
+<kbd>LLMs</kbd> <kbd>RAG</kbd> <kbd>MCP</kbd> <kbd>Agentes de IA</kbd> <kbd>Engenharia de Prompts</kbd> <kbd>Mult-agent</kbd> <kbd>Harness Engineering</kbd> <kbd>Loop Engineering</kbd> <kbd>Governança de IA</kbd> <kbd>HITL</kbd>
 
 ◆ **INFRAESTRUTURA E SEGURANÇA**<br>
-<kbd>Git</kbd> <kbd>GitHub Actions</kbd> <kbd>Docker</kbd> <kbd>Linux</kbd> <kbd>Nginx</kbd> <kbd>Oracle Cloud</kbd> <kbd>TLS</kbd> <kbd>Autenticação</kbd> <kbd>Controle de Acesso</kbd> <kbd>Gestão de Credenciais</kbd> <kbd>OWASP Top 10 (estudo)</kbd> <kbd>Nmap e Burp Suite (laboratório)</kbd>
+<kbd>Git</kbd> <kbd>GitHub</kbd> <kbd>Docker</kbd> <kbd>Linux</kbd> <kbd>Nginx</kbd> <kbd>Oracle Cloud</kbd> <kbd>TLS</kbd> <kbd>OWASP Top 10</kbd> <kbd>Nmap</kbd> <kbd>Burp Suite</kbd>
 
 ## <img src="profile/title-stats.svg" width="880" alt="06 / Atividade" />
 
